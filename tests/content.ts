@@ -1,0 +1,24 @@
+import { buildSite } from "@/lib/content/rules";
+
+/** Made-up content for tests, so that editing content/site.yaml never breaks one. */
+export const project = (changes = {}) => ({
+  title: "a platform",
+  role: "Consultant",
+  place: "Pune",
+  from: "Jan 2024",
+  to: "now",
+  points: ["Built it"],
+  ...changes,
+});
+
+export const content = (changes = {}) => ({
+  profile: { name: "Asha Rao", jobTitle: "developer", betweenJobs: "open to new roles", photoAlt: "Asha smiling" },
+  work: [{ company: "Acme", projects: [project()] }],
+  journey: [
+    { city: "Pune", note: "First." },
+    { city: "Oslo", note: "Second." },
+  ],
+  ...changes,
+});
+
+export const site = (changes = {}) => buildSite(content(changes));

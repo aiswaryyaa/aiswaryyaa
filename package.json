@@ -21,9 +21,12 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
