@@ -1,13 +1,12 @@
-import Link from "next/link";
-import { PageIntro } from "@/components/PageIntro";
+import { Redirect } from "@/components/Redirect";
+import { WrongTurn } from "@/components/WrongTurn";
 
 export default function NotFound() {
   return (
     <>
-      <PageIntro title="wrong turn" line="there is no page at this address" />
-      <Link className="page-link" href="/">
-        go home
-      </Link>
+      {/* A shared link to a trip that was removed. */}
+      <Redirect from="/travel-stories/" to="/travel-stories/" />
+      <WrongTurn />
     </>
   );
 }

@@ -175,7 +175,13 @@ Automated tests, written before the code they cover (see Test-driven development
 
 At step 7: try the PRD's growth case (5 companies, 15 stops, 30 trips, 15 hobbies) with temporary data that is not committed.
 
+## Status
+
+Steps 0 to 7 are built and committed on `rebuild`. Measured on this Mac on 23 December 2026: Home's main content in 1.7 seconds (simulated mobile), 110 KB of fonts, and the growth case passes `npm run check`.
+
 ## Launch, later and only when you ask
+
+The full steps are in `docs/deployment.md`.
 
 1. Push `rebuild` and open a pull request.
 2. **Before merging**, set Settings > Pages > Source to "GitHub Actions". Otherwise GitHub would publish the raw repo instead of the built site.

@@ -5,6 +5,8 @@ import BeyondCode from "./page";
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
 vi.mock("@/lib/content", () => ({ getSite }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 
 beforeEach(() => getSite.mockReturnValue(site()));
 
@@ -29,4 +31,11 @@ test("a hobby whose link was removed stays, without a link", () => {
   render(<BeyondCode />);
   expect(screen.getByText("i draw too")).toBeTruthy();
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["next: travel stories"]);
+});
+
+test("without any hobbies, an old link to the page goes Home", () => {
+  getSite.mockReturnValue(site({ hobbies: null }));
+  render(<BeyondCode />);
+  expect(replace).toHaveBeenCalledWith("/");
+  expect(screen.getByRole("link", { name: "go home" }).getAttribute("href")).toBe("/");
 });
