@@ -1,0 +1,109 @@
+# Everything on the site that changes lives in this file.
+#
+# How to edit it
+#   - Keep the spaces at the start of each line as they are.
+#   - Put text in "double quotes" if it contains a colon (:) or a hash (#).
+#   - To hide an item without losing it, add this line to it:  hidden: true
+#   - If something required is missing, the site is not updated, and the
+#     message says which item to fix.
+
+# ---------------------------------------------------------------- About you
+profile:
+  name: Aiswarya Pradeep
+  jobTitle: senior software developer
+  # Shown on Home when no project in the work list ends in "now".
+  betweenJobs: open to new roles
+  photoAlt: Aiswarya smiling, wearing glasses, with her chin resting on her hand
+
+# --------------------------------------------------------------------- Work
+# Newest company first, and newest project first inside each company.
+# Dates look like "Jul 2026". Use "now" as the end date of current work.
+# "tools" is optional.
+#
+# New job: copy this above the first company, and give the old role an end date.
+#
+#  - company: Company name
+#    projects:
+#      - title: what you are building
+#        role: Your role
+#        place: City
+#        from: Jan 2027
+#        to: now
+#        points:
+#          - One thing you did
+#        tools: Tool one, Tool two
+work:
+  - company: Thoughtworks
+    projects:
+      - title: an internal developer platform
+        role: Senior Consultant
+        place: Singapore
+        from: Jul 2026
+        to: now
+        points:
+          - Building it on Azure with Terraform and GitHub Actions
+          - Using AI agents to plan, build and test, then reviewing their output for design and quality
+          - Creating reusable agent skills and project context so output follows team standards
+        tools: Azure, Terraform, GitHub Actions
+      - title: an insurance platform
+        role: Senior Consultant
+        place: Bengaluru
+        from: Sep 2024
+        to: Jul 2026
+        points:
+          - Designed an audit architecture for external API calls that all squads adopted
+          - Extended life insurance workflows to joint-life and co-borrower cases
+          - Built partner upload and premium calculation APIs that became the standard for other partners
+          - Built member ID sequencing for certificate numbering and fallbacks for missed callbacks
+          - Integrated deduplication workflows and helped migrate partners from a legacy system
+        tools: Spring Boot, Kafka
+      - title: a loan management system
+        role: Consultant
+        place: Bengaluru, remote
+        from: Jul 2023
+        to: Sep 2024
+        points:
+          - Worked on authentication, authorisation and document management
+          - Implemented instalment structures for loan sanction using Finnone
+          - Partnered with the release team on deployment environments for microservices
+        tools: Spring Boot, Jenkins
+      - title: faster microservices infrastructure
+        role: Consultant Graduate
+        place: Bengaluru, remote
+        from: Jun 2022
+        to: Jul 2023
+        points:
+          - Improved performance and efficiency of an internal project’s infrastructure
+        tools: Spring Boot, CircleCI
+      - title: safer images, quicker pipelines
+        role: Intern
+        place: Chennai, remote
+        from: Feb 2022
+        to: Jun 2022
+        points:
+          - Reduced vulnerabilities in service images with multi-stage builds
+          - Improved CI pipeline efficiency with caching
+        tools: Java, Maven
+
+# ------------------------------------------------------------------ Journey
+# Oldest first. The last stop is where you live now, and Home shows its city.
+#
+# Moved city: copy this to the end of the list.
+#
+#  - city: City name
+#    note: One line about it.
+journey:
+  - city: Kerala
+    note: Born in Punalur.
+  - city: Surat
+    note: Where I grew up and went to school.
+  - city: Chennai
+    note: BTech in Computer Science at SRM, 2018 to 2022.
+  - city: Pune
+    note: Moved for work after starting out remote.
+  - city: Mumbai
+    note: A few weeks in the big city.
+  - city: Bengaluru
+    note: Lending and insurance teams.
+  - city: Singapore
+    note: An internal opening.
