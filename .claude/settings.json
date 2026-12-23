@@ -1,0 +1,24 @@
+{
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "product-strategy@wondelai-skills": true,
+    "ux-design@wondelai-skills": true,
+    "marketing-cro@wondelai-skills": true,
+    "sales-influence@wondelai-skills": true,
+    "product-innovation@wondelai-skills": true,
+    "strategy-growth@wondelai-skills": true,
+    "team-motivation@wondelai-skills": true,
+    "code-craftsmanship@wondelai-skills": true,
+    "systems-architecture@wondelai-skills": true,
+    "metaskills@wondelai-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "wondelai-skills": {
+      "source": {
+        "source": "github",
+        "repo": "wondelai/skills"
+      }
+    }
+  }
+}
