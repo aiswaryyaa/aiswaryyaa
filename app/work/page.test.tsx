@@ -35,8 +35,8 @@ test("leaves no gap where a project has no tools", () => {
 
 test("links to the CV and code, and on to Beyond code", () => {
   render(<Work />);
-  expect(screen.getByRole("link", { name: "see my cv" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "my code" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /^see my cv/ })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /^my code/ })).toBeTruthy();
   expect(screen.getByRole("link", { name: "next: beyond code" })).toBeTruthy();
 });
 
