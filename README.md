@@ -29,7 +29,3 @@ I'm building an internal developer platform. Before that, I worked on insurance 
   <a href="https://www.linkedin.com/in/aiswaryyaa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin-dark.svg" /><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin.svg" alt="LinkedIn" title="LinkedIn" width="32" height="32" /></picture></a>
   <a href="https://medium.com/@aiswaryyyaaa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/medium-dark.svg" /><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/medium.svg" alt="Medium" title="Medium" width="32" height="32" /></picture></a>
 </p>
-
-<p align="center">
-  <img src="https://media.giphy.com/media/xlVvWxyeUJsDcHPMsO/giphy.gif" alt="" width="241" />
-</p>
