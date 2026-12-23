@@ -94,7 +94,7 @@ A bug fix starts the same way, with a test that shows the bug.
 | Email | The mail app | There is no page to open |
 
 - **What the plugins say:** `ux-heuristics` is the only one that covers this. It counts a new tab as a problem when people expect the same tab. So each link that opens one shows a small icon, and tells screen readers "(opens in a new tab)".
-- **One place:** `SmartLink` applies this from the address, so nothing needs setting per link. `ContentLink`, which shows the CV, GitHub and Instagram links, and the Behance polaroid use it; the contact cards (step 6) will too.
+- **One place:** `SmartLink` applies this from the address, so nothing needs setting per link. `ContentLink`, which shows the CV, GitHub and Instagram links, the Behance polaroid and the contact cards all use it.
 
 ## Plugins for decisions
 

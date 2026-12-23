@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { content, project } from "@/tests/content";
+import { content, email, project } from "@/tests/content";
 import { buildSite } from "./rules";
 
 test("the role line uses the current project and the last stop", () => {
@@ -103,9 +103,8 @@ test("a company with nothing to show is left out", () => {
 
 test("links are found by id, and hidden ones are gone", () => {
   const cv = { id: "cv", label: "see my cv", address: "https://example.com/cv" };
-  expect(buildSite(content({ links: [cv] })).links).toEqual({ cv: { label: cv.label, address: cv.address } });
-  expect(buildSite(content({ links: [{ ...cv, hidden: true }] })).links).toEqual({});
-  expect(buildSite(content({ links: null })).links).toEqual({});
+  expect(buildSite(content({ links: [email, cv] })).links.cv).toEqual({ label: cv.label, address: cv.address });
+  expect(buildSite(content({ links: [email, { ...cv, hidden: true }] })).links.cv).toBeUndefined();
 });
 
 test("a link mistake names the link and says how to fix it", () => {
@@ -113,14 +112,14 @@ test("a link mistake names the link and says how to fix it", () => {
   expect(() => buildSite(link({ address: "example.com/cv" }))).toThrow(
     'links > item 1 (cv) > address is "example.com/cv". Start it with "https://" or "mailto:".',
   );
-  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github, behance, instagram.');
+  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: email, cv, github, linkedin, instagram, behance.');
 });
 
 test("two links with the same id are a mistake, unless one is hidden", () => {
   const cv = { id: "cv", label: "see my cv", address: "https://example.com/new" };
   const old = { ...cv, address: "https://example.com/old" };
   expect(() => buildSite(content({ links: [cv, old] }))).toThrow('links: "cv" is there more than once. Keep one, or hide the others.');
-  expect(buildSite(content({ links: [cv, { ...old, hidden: true }] })).links.cv?.address).toBe(cv.address);
+  expect(buildSite(content({ links: [email, cv, { ...old, hidden: true }] })).links.cv?.address).toBe(cv.address);
 });
 
 const hobbiesOf = (hobbies: unknown, changes = {}) => buildSite(content({ hobbies, ...changes })).hobbies;
@@ -133,7 +132,7 @@ test("a hobby without a drawing gets the default one", () => {
 test("a hobby uses its link's address, and loses it when the link goes", () => {
   const hobbies = [{ caption: "i draw too", drawing: "sketch", link: "behance" }];
   expect(hobbiesOf(hobbies)[0].link).toEqual({ label: "see my artwork", address: "https://example.com/art" });
-  expect(hobbiesOf(hobbies, { links: null })[0].link).toBeUndefined();
+  expect(hobbiesOf(hobbies, { links: [email] })[0].link).toBeUndefined();
 });
 
 test("hidden hobbies are left out, and the list can be empty", () => {
@@ -176,4 +175,30 @@ test("neighbouring trips never share a colour, in one column or three", () => {
 
 test("a trip mistake names the trip", () => {
   expect(() => tripsOf([trip({ country: undefined })])).toThrow("trips > item 1 (Bali) > country is missing");
+});
+
+const contactsOf = (links: unknown) => buildSite(content({ links })).contacts;
+
+test("contacts are the links with a tag, in the order of the list", () => {
+  const cv = { id: "cv", label: "see my cv", address: "https://example.com/cv", tag: "for work", detail: "opens in google drive" };
+  const github = { id: "github", label: "my code", address: "https://example.com/code" };
+  expect(contactsOf([cv, github, email])).toEqual([
+    { label: "see my cv", address: cv.address, tag: "for work", detail: "opens in google drive" },
+    { label: "email me", address: email.address, tag: "for work", detail: "asha@example.com" },
+  ]);
+});
+
+test("without its own detail, a contact shows a short address", () => {
+  const linkedin = { id: "linkedin", label: "message me", address: "https://www.example.com/in/asha/", tag: "for work" };
+  expect(contactsOf([linkedin])[0].detail).toBe("example.com/in/asha");
+});
+
+test("the site must keep one way to contact her", () => {
+  const cv = { id: "cv", label: "see my cv", address: "https://example.com/cv", tag: "for work" };
+  const message = "links: the site needs at least one way to contact you";
+  expect(() => contactsOf(null)).toThrow(message);
+  expect(() => contactsOf([cv])).toThrow(message);
+  expect(() => contactsOf([cv, { ...email, hidden: true }])).toThrow(message);
+  expect(() => contactsOf([{ ...email, tag: "" }])).toThrow(message);
+  expect(() => contactsOf([email])).not.toThrow();
 });

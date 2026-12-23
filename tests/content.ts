@@ -11,6 +11,9 @@ export const project = (changes = {}) => ({
   ...changes,
 });
 
+/** The site must keep one way to contact her, so tests that remove links keep this one. */
+export const email = { id: "email", label: "email me", address: "mailto:asha@example.com", tag: "for work" };
+
 export const content = (changes = {}) => ({
   profile: {
     name: "Asha Rao",
@@ -19,6 +22,7 @@ export const content = (changes = {}) => ({
     photoAlt: "Asha smiling",
     origins: "born in Goa",
     nextStop: "Anywhere warm.",
+    contactLine: "write any time",
   },
   work: [{ company: "Acme", projects: [project()] }],
   journey: [
@@ -35,10 +39,11 @@ export const content = (changes = {}) => ({
     { destination: "Bali", country: "Indonesia", line: "Ubud, Canggu" },
   ],
   links: [
+    email,
     { id: "cv", label: "see my cv", address: "https://example.com/cv" },
     { id: "github", label: "my code", address: "https://example.com/code" },
     { id: "behance", label: "see my artwork", address: "https://example.com/art" },
-    { id: "instagram", label: "follow my trips", address: "https://example.com/trips" },
+    { id: "instagram", label: "follow my trips", address: "https://www.example.com/trips/", tag: "for travel" },
   ],
   ...changes,
 });
