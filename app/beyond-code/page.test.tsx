@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { site } from "@/tests/content";
+import { email, site } from "@/tests/content";
 import BeyondCode from "./page";
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
@@ -25,7 +25,7 @@ test("a hobby with a link says where it goes and opens a new tab", () => {
 });
 
 test("a hobby whose link was removed stays, without a link", () => {
-  getSite.mockReturnValue(site({ links: null }));
+  getSite.mockReturnValue(site({ links: [email] }));
   render(<BeyondCode />);
   expect(screen.getByText("i draw too")).toBeTruthy();
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["next: travel stories"]);

@@ -34,7 +34,10 @@ const projectSchema = z.strictObject({
 });
 
 /** The links that pages ask for by id. */
-const linkIds = ["cv", "github", "behance", "instagram"] as const;
+const linkIds = ["email", "cv", "github", "linkedin", "instagram", "behance"] as const;
+
+/** The links that reach her. Say hello must always show one of these. */
+const contactIds: readonly LinkId[] = ["email", "linkedin", "instagram"];
 
 /** The drawings a hobby or trip can choose. components/Drawing.tsx holds the art. */
 const drawingNames = [
@@ -49,6 +52,8 @@ const linkSchema = z.strictObject({
   id: z.enum(linkIds),
   label: text,
   address: z.string().trim().regex(/^(https:\/\/|mailto:)\S+$/),
+  tag: optional(text),
+  detail: optional(text),
   hidden,
 });
 
@@ -60,6 +65,7 @@ const siteSchema = z.strictObject({
     photoAlt: text,
     origins: text,
     nextStop: text,
+    contactLine: text,
   }),
   work: list(
     z.strictObject({ company: text, projects: z.array(projectSchema).min(1), hidden }),
@@ -89,6 +95,9 @@ type Content = z.infer<typeof siteSchema>;
 
 export type LinkId = (typeof linkIds)[number];
 export type SiteLink = { label: string; address: string };
+
+/** A link with a tag, which Say hello shows as a card. */
+export type Contact = SiteLink & { tag: string; detail: string };
 
 type DrawingChoice = (typeof drawingNames)[number] | "default";
 
@@ -136,6 +145,8 @@ export type Site = {
   trips: Trip[];
   /** A link that was removed or hidden is not here. */
   links: Partial<Record<LinkId, SiteLink>>;
+  /** In the order of the links list. Always holds at least one way to reach her. */
+  contacts: Contact[];
 };
 
 /**
@@ -162,6 +173,12 @@ export function buildSite(raw: unknown): Site {
   const repeated = linkIds.filter((id) => shownLinks.filter((link) => link.id === id).length > 1);
   if (repeated.length > 0) {
     throw contentError(repeated.map((id) => `links: "${id}" is there more than once. Keep one, or hide the others.`));
+  }
+
+  if (!shownLinks.some(({ id, tag }) => tag && contactIds.includes(id))) {
+    throw contentError([
+      `links: the site needs at least one way to contact you. Add or unhide one of: ${contactIds.join(", ")}, and give it a "tag".`,
+    ]);
   }
 
   const links: Site["links"] = Object.fromEntries(
@@ -194,6 +211,9 @@ export function buildSite(raw: unknown): Site {
       colour: passColour(index),
     })),
     links,
+    contacts: shownLinks.flatMap(({ label, address, tag, detail }) =>
+      tag ? [{ label, address, tag, detail: detail ?? shortAddress(address) }] : [],
+    ),
   };
 }
 
@@ -209,6 +229,11 @@ function roleLine(profile: Content["profile"], companies: Content["work"], city:
     }
   }
   return `${profile.jobTitle}, ${profile.betweenJobs}, ${city}`.toLowerCase();
+}
+
+/** The address as people would write it: without https://, www., mailto: or a closing slash. */
+function shortAddress(address: string): string {
+  return address.replace(/^(https:\/\/(www\.)?|mailto:)/, "").replace(/\/$/, "");
 }
 
 /** Takes the colours in turn, moving on by one every three so that a grid three wide has no stripes. */

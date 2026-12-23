@@ -275,6 +275,35 @@ main {
   text-underline-offset: 8px;
 }
 
+/* A link that makes the whole polaroid or card it is in clickable. */
+.cover-link {
+  text-decoration: underline var(--accent) 2px;
+  text-underline-offset: 6px;
+}
+
+.cover-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cover-link .icon {
+  display: inline-block;
+}
+
+.cover-link:focus-visible {
+  outline: none;
+}
+
+:is(.polaroid, .card):has(.cover-link) {
+  position: relative;
+}
+
+:is(.polaroid, .card):has(.cover-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
 /* --------------------------------------------------------------- Polaroid */
 .polaroid {
   padding: 12px 12px 14px;
@@ -295,38 +324,14 @@ main {
   font: 700 1.6em/1.1 var(--font-handwriting);
 }
 
+/* Polaroids are white in both themes, so their underline stays dark in both. */
+.polaroid .cover-link {
+  text-decoration-color: #a33b14;
+}
+
 .polaroid .drawing {
   aspect-ratio: 3 / 2;
   margin-bottom: 10px;
-}
-
-/* A polaroid with a link: all of it can be clicked, not just the caption. */
-.polaroid-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.polaroid-link {
-  text-decoration: underline #a33b14 2px;
-  text-underline-offset: 6px;
-}
-
-.polaroid-link .icon {
-  display: inline-block;
-}
-
-.polaroid:has(.polaroid-link) {
-  position: relative;
-}
-
-.polaroid:has(.polaroid-link:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
-}
-
-.polaroid-link:focus-visible {
-  outline: none;
 }
 
 /* ------------------------------------------------------------------- Home */
@@ -628,6 +633,30 @@ main {
   border-top: 2px dashed;
 }
 
+/* -------------------------------------------------------------- Say hello */
+.contacts {
+  display: grid;
+  gap: 20px;
+  max-width: 680px;
+  margin: auto;
+}
+
+.contacts h2 {
+  margin: 4px 0;
+  font-size: 2em;
+}
+
+.contact-tag {
+  color: var(--accent);
+  font: 700 0.9em/1.6 var(--font-typewriter);
+}
+
+.contact-detail {
+  color: var(--soft);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
 /* ---------------------------------------------------------- Small screens */
 @media (max-width: 1080px) {
   .nav {
@@ -704,6 +733,7 @@ main {
   .nav a,
   .nav .icon,
   .polaroid,
+  .card,
   .pick,
   .pick .drawing {
     transition: translate 0.3s, rotate 0.3s, scale 0.2s;
@@ -727,7 +757,7 @@ main {
     rotate: -8deg;
   }
 
-  .polaroid:has(.polaroid-link):hover {
+  :is(.polaroid, .card):has(.cover-link):hover {
     translate: 0 -8px;
   }
 

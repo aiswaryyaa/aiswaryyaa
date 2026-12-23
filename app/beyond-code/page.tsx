@@ -33,7 +33,7 @@ export default function BeyondCode() {
 function Caption({ caption, link }: Hobby) {
   if (!link) return caption;
   return (
-    <SmartLink className="polaroid-link" address={link.address}>
+    <SmartLink className="cover-link" address={link.address}>
       {caption}
       <span className="visually-hidden">, {link.label}</span>
     </SmartLink>

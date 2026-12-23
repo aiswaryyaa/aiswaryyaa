@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { site } from "@/tests/content";
+import { email, site } from "@/tests/content";
 import TravelStories from "./page";
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
@@ -24,11 +24,11 @@ test("the airline has her first name", () => {
 
 test("links to Instagram, and on to Say hello", () => {
   render(<TravelStories />);
-  expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["https://example.com/trips", "/say-hello"]);
+  expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["https://www.example.com/trips/", "/say-hello"]);
 });
 
 test("without the Instagram link, nothing is left behind", () => {
-  getSite.mockReturnValue(site({ links: null }));
+  getSite.mockReturnValue(site({ links: [email] }));
   render(<TravelStories />);
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["next: say hello"]);
 });

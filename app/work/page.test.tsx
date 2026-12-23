@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { project, site } from "@/tests/content";
+import { email, project, site } from "@/tests/content";
 import Work from "./page";
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
@@ -41,7 +41,7 @@ test("links to the CV and code, and on to Beyond code", () => {
 });
 
 test("removed links leave nothing behind", () => {
-  getSite.mockReturnValue(site({ work, links: null }));
+  getSite.mockReturnValue(site({ work, links: [email] }));
   render(<Work />);
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["next: beyond code"]);
 });

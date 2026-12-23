@@ -18,6 +18,8 @@ profile:
   origins: born in Kerala, raised in Surat
   # Shown under "Next stop?" at the end of the Journey page.
   nextStop: I’m flexible about where I work.
+  # Top of the Say hello page.
+  contactLine: work ideas by email or linkedin, travel on instagram
 
 # --------------------------------------------------------------------- Work
 # Newest company first, and newest project first inside each company.
@@ -178,20 +180,39 @@ trips:
 # Change an address here once, and every page that uses it follows. Remove or
 # hide a link, and it disappears from every page.
 # "id" is how pages find the link, so leave it as it is.
+# "tag" is optional: a link with a tag gets a card on Say hello, in this order.
+# "detail" is optional: the small text on that card. Without it, the card shows
+# the address.
+# Keep at least one of email, linkedin or instagram, with a tag, so that people
+# can always reach you.
 #
 #  - id: cv
 #    label: The words people click
 #    address: https://example.com
+#    tag: for work
 links:
+  - id: email
+    label: email me
+    address: mailto:aiswaryapradeep17@gmail.com
+    tag: for work
   - id: cv
     label: see my cv
     address: https://drive.google.com/file/d/13qu9keogr4jBX_jW33R_lBmTaIIOnCsp/view?usp=sharing
+    tag: for work
+    detail: opens in google drive
   - id: github
     label: my code on github
     address: https://github.com/aiswaryyaa
-  - id: behance
-    label: see my artwork on behance
-    address: https://www.behance.net/aiswaryyaa
+    tag: for work
+  - id: linkedin
+    label: message me on linkedin
+    address: https://www.linkedin.com/in/aiswaryyaa
+    tag: for work
   - id: instagram
     label: follow my trips on instagram
     address: https://www.instagram.com/hustlewithoutcache/
+    tag: for travel
+    detail: "@hustlewithoutcache"
+  - id: behance
+    label: see my artwork on behance
+    address: https://www.behance.net/aiswaryyaa
