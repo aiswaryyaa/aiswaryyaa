@@ -78,7 +78,7 @@ The plugins enabled in `.claude/settings.json` guide decisions at the points bel
 | Steps 1 and 6 | `storybrand-messaging`, `cro-methodology` | Whether a recruiter finds the role and contact details quickly. Wording changes are suggested to you, not made |
 | Each step, before commit | `clean-code`, `refactoring-patterns`, then `code-review` | Naming, duplication and bugs |
 | Steps 1 and 7 (plan reviewed) | `high-perf-browser` | The PRD's 2.5 second target |
-| Step 7 | `technical-documentation` | The new `CLAUDE.md` |
+| Step 7 | `technical-documentation` | Review of `CLAUDE.md` |
 
 The sales, strategy, team and most product plugins are for running a business, so they are not used unless a question comes up that they fit.
 
@@ -130,7 +130,7 @@ After that, one commit per step. **I stop after each step from 1 onwards so you 
 **7. Launch readiness**
 - Empty Trips or Hobbies lists remove that page from the header, Home and "next" links. Old links to it go Home; old trip links go to Travel stories.
 - GitHub Actions workflow that checks, builds and deploys from `main` only. A failed build leaves the live site as it was.
-- Rewrite `CLAUDE.md`, which describes the old site.
+- Review `CLAUDE.md`, which was rewritten in step 1 with the project setup and is kept up to date in every step.
 
 ## Verification
 

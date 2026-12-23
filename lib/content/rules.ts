@@ -1,0 +1,128 @@
+import { z } from "zod";
+
+/**
+ * The rules for the site's content: what each item must hold, and everything
+ * that is worked out from it. Works on plain data only. It must not read files
+ * or import React or Next.js, so that it can be tested on its own.
+ */
+
+const text = z.string().trim().min(1);
+/** A label with nothing after it counts as left out. */
+const optionalText = text.nullish().transform((value) => value ?? undefined);
+const month = z
+  .string()
+  .regex(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/);
+const hidden = z.boolean().default(false);
+
+/** A list in the file. Deleting its last item leaves nothing there, which means an empty list. */
+const list = <T extends z.ZodType>(item: T) =>
+  z.array(item).nullable().transform((items) => items ?? []);
+
+const projectSchema = z.strictObject({
+  title: text,
+  role: text,
+  place: text,
+  from: month,
+  to: z.union([z.literal("now"), month]),
+  points: z.array(text).min(1),
+  tools: optionalText,
+  hidden,
+});
+
+const siteSchema = z.strictObject({
+  profile: z.strictObject({
+    name: text,
+    jobTitle: text,
+    betweenJobs: text,
+    photoAlt: text,
+  }),
+  work: list(
+    z.strictObject({ company: text, projects: z.array(projectSchema).min(1), hidden }),
+  ),
+  journey: list(z.strictObject({ city: text, note: text, hidden })),
+});
+
+type Content = z.infer<typeof siteSchema>;
+
+export type Site = {
+  profile: Content["profile"];
+  /** What she does now and where, for Home. */
+  roleLine: string;
+};
+
+/**
+ * Checks the raw content and returns it ready to show, without hidden items.
+ * Throws one error that lists every mistake, naming the item and the fix.
+ */
+export function buildSite(raw: unknown): Site {
+  const result = siteSchema.safeParse(raw);
+  if (!result.success) {
+    throw contentError(result.error.issues.map((issue) => describeIssue(issue, raw)));
+  }
+
+  const { profile, work, journey } = result.data;
+  const companies = visible(work)
+    .map((company) => ({ ...company, projects: visible(company.projects) }))
+    .filter((company) => company.projects.length > 0);
+  const stops = visible(journey);
+  const currentStop = stops.at(-1);
+  if (!currentStop) {
+    throw contentError(["journey: the site needs at least one stop. Add one, or remove \"hidden\" from one."]);
+  }
+
+  return { profile, roleLine: roleLine(profile, companies, currentStop.city) };
+}
+
+function visible<T extends { hidden: boolean }>(items: T[]): T[] {
+  return items.filter((item) => !item.hidden);
+}
+
+function roleLine(profile: Content["profile"], companies: Content["work"], city: string): string {
+  for (const { company, projects } of companies) {
+    const current = projects.find((project) => project.to === "now");
+    if (current) {
+      return `${profile.jobTitle} (${current.role}) at ${company}, ${city}`.toLowerCase();
+    }
+  }
+  return `${profile.jobTitle}, ${profile.betweenJobs}, ${city}`.toLowerCase();
+}
+
+function contentError(problems: string[]): Error {
+  return new Error(
+    `content/site.yaml needs fixing, so the site was not updated:\n${problems.map((p) => `  - ${p}`).join("\n")}`,
+  );
+}
+
+function describeIssue(issue: z.core.$ZodIssue, raw: unknown): string {
+  const { place, value } = locate(issue.path, raw);
+  if (issue.code === "unrecognized_keys") {
+    return `${place}: "${issue.keys.join('", "')}" is not a known detail. Check the spelling, or remove it.`;
+  }
+  if (value === undefined || value === null || value === "") {
+    return `${place} is missing. Add it, following the example above the list.`;
+  }
+  const field = issue.path.at(-1);
+  if (field === "from" || field === "to") {
+    const now = field === "to" ? ', or "now"' : "";
+    return `${place} is "${value}". Write it like "Jul 2026"${now}.`;
+  }
+  if (Array.isArray(value)) return `${place} is empty. Add at least one item.`;
+  return `${place} is not in the expected form (${issue.message}).`;
+}
+
+/** Turns a path such as work, 0, projects, 1, title into words that name each item. */
+function locate(path: PropertyKey[], raw: unknown): { place: string; value: unknown } {
+  let value = raw;
+  const words: string[] = [];
+  for (const key of path) {
+    value = (value as Record<PropertyKey, unknown> | null | undefined)?.[key];
+    if (typeof key === "number") {
+      const item = value as Record<string, unknown> | null;
+      const name = item?.company ?? item?.title ?? item?.city;
+      words.push(name ? `item ${key + 1} (${name})` : `item ${key + 1}`);
+    } else {
+      words.push(String(key));
+    }
+  }
+  return { place: words.join(" > ") || "the file", value };
+}
