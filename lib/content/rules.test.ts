@@ -1,15 +1,6 @@
 import { expect, test } from "vitest";
+import { content, project } from "@/tests/content";
 import { buildSite } from "./rules";
-
-const project = (changes = {}) => ({
-  title: "a platform", role: "Consultant", place: "Pune", from: "Jan 2024", to: "now", points: ["Built it"], ...changes,
-});
-const content = (changes = {}) => ({
-  profile: { name: "A", jobTitle: "developer", betweenJobs: "open to new roles", photoAlt: "A smiling" },
-  work: [{ company: "Acme", projects: [project()] }],
-  journey: [{ city: "Pune", note: "First." }, { city: "Oslo", note: "Second." }],
-  ...changes,
-});
 
 test("the role line uses the current project and the last stop", () => {
   expect(buildSite(content()).roleLine).toBe("developer (consultant) at acme, oslo");
@@ -54,4 +45,9 @@ test("an optional detail can be left blank", () => {
 
 test("at least one visible stop is required", () => {
   expect(() => buildSite(content({ journey: [] }))).toThrow("at least one stop");
+});
+
+test("a mistake lists every problem at once", () => {
+  const journey = [{ city: "Pune" }, { note: "Second." }];
+  expect(() => buildSite(content({ journey }))).toThrow(/item 1 \(Pune\) > note is missing[\s\S]*item 2 > city is missing/);
 });

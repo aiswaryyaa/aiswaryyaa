@@ -29,7 +29,7 @@ When you install or remove anything, update this section in the same commit.
 | `yaml` | Reads `content/site.yaml` |
 | `zod` | Checks the content |
 | `typescript`, `@types/*` | Type checking, which runs as part of the build |
-| `vitest` | Tests for the content rules |
+| `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/dom` | Tests for the content rules, components and pages |
 | `sharp` | Resizes photos |
 | `playwright-core`, `@axe-core/playwright` | Drive the installed Chrome and check accessibility in `npm run check` |
 
@@ -38,7 +38,8 @@ Lighthouse, for measuring speed, is not a dependency: run it with `npx lighthous
 ## Commands
 
 ```sh
-npm test                               # content rules
+npm test                               # content rules, components and pages
+npx vitest                             # the same, rerun on every save
 npx vitest run -t "between jobs"       # one test, by name
 npm run build                          # type check, check the content, export to out/
 npm run check                          # check out/ in Chrome; build first
@@ -47,6 +48,15 @@ npm run photos                         # resize photos/originals into photos/
 ```
 
 The build downloads the three Google fonts, so it needs a network connection.
+
+## Tests come first
+
+Follow test-driven development, as set out in `plan.md`: write a failing test, make it pass, then tidy. Bug fixes start with a test that shows the bug.
+
+- Tests sit next to the code they cover, such as `components/Header.test.tsx`.
+- Use the made-up content in `tests/content.ts`, not `site.yaml`, so that editing the site never breaks a test. The one exception checks that `site.yaml` is valid.
+- Test what a visitor sees or can do, by role and name, not class names or structure.
+- Before committing, `npm test` and `npm run check` must both pass.
 
 ## Architecture
 
