@@ -6,7 +6,7 @@ The live site is a 2021 single page with old projects, an old city and a Firebas
 
 **Decisions made**
 - Next.js static export
-- `README.md` stays untouched, because it is your GitHub profile page
+- `README.md` is kept, because it is your GitHub profile page. It was updated at the end to match the new site
 - Design comes from your drafts (below)
 
 ## Current deployment (to be saved in `docs/deployment.md` before deleting)
@@ -190,4 +190,3 @@ The full steps are in `docs/deployment.md`.
 Yours to check before launch:
 - The CV opens in a private window and shows no phone number or home address.
 - The old Firebase database still accepts whatever its rules allow, even after the form is gone. Save any messages you want, then lock or delete it.
-- `README.md` says "based in India" and shows a different email address from the new site.
