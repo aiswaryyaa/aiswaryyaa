@@ -66,6 +66,7 @@ Follow test-driven development, as set out in `plan.md`: write a failing test, m
 - `rules.ts` must not read files or import React or Next.js, so tests can run it on plain objects.
 - Unknown fields are errors, so a new field needs adding to the schema. Error messages are for the site's owner: name the item and say how to fix it.
 - `getSite()` reads files, so only server components can call it.
+- Links are looked up by id with `<ContentLink id="cv" />`, which shows nothing if the link was removed. A new id needs adding to `linkIds` in `rules.ts`.
 
 **Pages:** `lib/pages.ts` is the one list of pages. The header and the drawings on Home are made from it.
 

@@ -58,7 +58,7 @@ Main files: `next.config.ts`, `app/layout.tsx`, `app/globals.css`, `app/<page>/p
 | `PageIntro` (title and line below) | The five inner pages |
 | `NextLink` (hides itself if the next page is gone) | Journey, Work, Beyond code, Travel stories |
 | `Polaroid` | Home photo, Beyond code |
-| `Card` | Work, Say hello |
+| `card` style (a style only, as it holds no logic) | Work, Say hello |
 | `Drawing` (one named set of SVGs, with the default) | Home, Beyond code, Travel stories |
 | `ContentLink` (looks up a link by name, shows nothing if removed) | Work, Beyond code, Travel stories, Say hello |
 

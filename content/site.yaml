@@ -112,3 +112,19 @@ journey:
     note: Lending and insurance teams.
   - city: Singapore
     note: An internal opening.
+
+# -------------------------------------------------------------------- Links
+# Change an address here once, and every page that uses it follows. Remove or
+# hide a link, and it disappears from every page.
+# "id" is how pages find the link, so leave it as it is.
+#
+#  - id: cv
+#    label: The words people click
+#    address: https://example.com
+links:
+  - id: cv
+    label: see my cv
+    address: https://drive.google.com/file/d/13qu9keogr4jBX_jW33R_lBmTaIIOnCsp/view?usp=sharing
+  - id: github
+    label: my code on github
+    address: https://github.com/aiswaryyaa
