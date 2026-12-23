@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible, Caveat, Courier_Prime } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { getSite } from "@/lib/content";
+import { shownPages } from "@/lib/pages";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -19,7 +20,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const { profile } = getSite();
+  const site = getSite();
   return (
     // The theme script changes <html> before React starts, which React would otherwise report.
     <html
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Header name={profile.name} />
+        <Header name={site.profile.name} pages={shownPages(site)} />
         <main id="content" tabIndex={-1}>
           {children}
         </main>

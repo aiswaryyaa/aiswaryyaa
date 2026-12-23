@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Aiswarya's personal portfolio: six hand-drawn pages built with Next.js and exported as plain files. It is being rebuilt on the `rebuild` branch, one page at a time. `docs/PortfolioPRD.md` says what it must do, `plan.md` holds the steps and decisions, and `docs/deployment.md` covers hosting.
+Aiswarya's personal portfolio: six hand-drawn pages built with Next.js and exported as plain files. `docs/PortfolioPRD.md` says what it must do, `plan.md` holds the steps and decisions, and `docs/deployment.md` covers hosting.
 
 The repo is named after its owner's GitHub username, so it has two public faces:
 
@@ -58,6 +58,12 @@ Follow test-driven development, as set out in `plan.md`: write a failing test, m
 - Test what a visitor sees or can do, by role and name, not class names or structure.
 - Before committing, `npm test` and `npm run check` must both pass.
 
+## Publishing
+
+`.github/workflows/deploy.yml` tests every pull request, and publishes the site when `main` changes. If a step fails, the live site stays as it was. See `docs/deployment.md`.
+
+The address `/aiswaryyaa` is set in two places that must match: `basePath` in `next.config.ts` and `base` in `scripts/check-site.mjs`.
+
 ## Architecture
 
 **Content flows one way:** `content/site.yaml` → `lib/content/index.ts` (reads the file) → `lib/content/rules.ts` (checks it and works out everything derived) → pages, through `getSite()`.
@@ -70,7 +76,10 @@ Follow test-driven development, as set out in `plan.md`: write a failing test, m
 - Links to other sites open in a new tab and say so, with an icon and hidden text. The site's own pages and email links don't. `SmartLink` works this out from the address, so use it (or `ContentLink`, which is built on it) for every link that isn't to one of the site's own pages.
 - A new drawing needs its art in `components/Drawing.tsx`. For hobbies and trips, also add its name to `drawingNames` in `rules.ts` and to the comment in `site.yaml`.
 
-**Pages:** `lib/pages.ts` is the one list of pages. The header and the drawings on Home are made from it.
+**Pages:** `lib/pages.ts` is the one list of pages. The header, the drawings on Home and the "next" links are made from it.
+
+- `shownPages()` leaves out Beyond code or Travel stories while its list is empty. Use it, not `pages`, for anything visitors see.
+- The file of an empty page is still exported, and sends visitors Home. The "not found" page sends any address under `/travel-stories/` to Travel stories.
 
 **Styling:** plain CSS in `app/globals.css`, with shared values as variables at the top. Dark theme changes only those variables, through `data-theme` on `<html>`, which the script in `lib/theme.ts` sets before the first paint. Drawings and polaroids keep their paper colours in both themes.
 

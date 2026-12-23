@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { pages, type PageId } from "@/lib/pages";
+import type { Page, PageId } from "@/lib/pages";
 
 const icons: Record<PageId, string> = {
   home: "M3 11l9-7 9 7M6 10v10h12V10",
@@ -15,7 +15,7 @@ const icons: Record<PageId, string> = {
 };
 
 /** The menu, with the page being viewed marked. */
-export function NavLinks() {
+export function NavLinks({ pages }: { pages: Page[] }) {
   const current = usePathname();
   return (
     <nav className="nav" aria-label="Pages">

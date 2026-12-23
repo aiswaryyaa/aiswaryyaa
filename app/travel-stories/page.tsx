@@ -3,12 +3,22 @@ import { ContentLink } from "@/components/ContentLink";
 import { Drawing } from "@/components/Drawing";
 import { NextLink } from "@/components/NextLink";
 import { PageIntro } from "@/components/PageIntro";
+import { Redirect } from "@/components/Redirect";
+import { WrongTurn } from "@/components/WrongTurn";
 import { getSite } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Travel stories" };
 
 export default function TravelStories() {
   const { profile, trips } = getSite();
+  if (trips.length === 0) {
+    return (
+      <>
+        <Redirect to="/" />
+        <WrongTurn />
+      </>
+    );
+  }
   const [firstName] = profile.name.split(" ");
   return (
     <>

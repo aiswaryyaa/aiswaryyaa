@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Drawing, type DrawingName } from "@/components/Drawing";
 import { Polaroid } from "@/components/Polaroid";
 import { getSite } from "@/lib/content";
-import { pages, type PageId } from "@/lib/pages";
+import { shownPages, type PageId } from "@/lib/pages";
 import photoLarge from "@/photos/me-640.webp";
 import photoSmall from "@/photos/me-320.webp";
 
@@ -23,7 +23,8 @@ const pageDrawings: Record<Exclude<PageId, "home">, DrawingName> = {
 };
 
 export default function Home() {
-  const { profile, roleLine } = getSite();
+  const site = getSite();
+  const { profile, roleLine } = site;
   return (
     <>
       <div className="hello">
@@ -52,7 +53,7 @@ export default function Home() {
         </div>
       </div>
       <ul className="picks">
-        {pages.map(({ id, href, label }) =>
+        {shownPages(site).map(({ id, href, label }) =>
           id === "home" ? null : (
             <li key={id}>
               <Link className={`pick pick-${pageDrawings[id]}`} href={href}>

@@ -1,9 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { site } from "@/tests/content";
 import Home from "./page";
 
-vi.mock("@/lib/content", () => ({ getSite: () => site() }));
+const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
+vi.mock("@/lib/content", () => ({ getSite }));
+
+beforeEach(() => getSite.mockReturnValue(site()));
 
 test("shows the photo with its description, and the role line", () => {
   render(<Home />);
@@ -24,4 +27,12 @@ test("the drawings link to the other five pages", () => {
     "/journey", "/work", "/beyond-code", "/travel-stories", "/say-hello",
   ]);
   expect(screen.getByRole("link", { name: "travel stories" })).toBeTruthy();
+});
+
+test("a page without content loses its drawing", () => {
+  getSite.mockReturnValue(site({ hobbies: null }));
+  render(<Home />);
+  expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    "/journey", "/work", "/travel-stories", "/say-hello",
+  ]);
 });

@@ -5,6 +5,8 @@ import TravelStories from "./page";
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
 vi.mock("@/lib/content", () => ({ getSite }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 
 beforeEach(() => getSite.mockReturnValue(site()));
 
@@ -31,4 +33,11 @@ test("without the Instagram link, nothing is left behind", () => {
   getSite.mockReturnValue(site({ links: [email] }));
   render(<TravelStories />);
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["next: say hello"]);
+});
+
+test("without any trips, an old link to the page goes Home", () => {
+  getSite.mockReturnValue(site({ trips: null }));
+  render(<TravelStories />);
+  expect(replace).toHaveBeenCalledWith("/");
+  expect(screen.getByRole("link", { name: "go home" }).getAttribute("href")).toBe("/");
 });

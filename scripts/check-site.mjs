@@ -28,8 +28,10 @@ function fileFor(url) {
 
 const server = createServer(async (request, response) => {
   const file = fileFor(request.url);
-  response.writeHead(file ? 200 : 404, { "content-type": types[path.extname(file ?? "")] ?? "application/octet-stream" });
-  response.end(file ? await readFile(file) : "Not found");
+  // Like GitHub Pages, answer a wrong address with the "not found" page.
+  const shown = file ?? path.join("out", "404.html");
+  response.writeHead(file ? 200 : 404, { "content-type": types[path.extname(shown)] ?? "application/octet-stream" });
+  response.end(await readFile(shown));
 });
 await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
 const site = `http://127.0.0.1:${server.address().port}${base}`;
@@ -103,7 +105,21 @@ async function checkControls() {
   await context.close();
 }
 
-const checks = [...paths.flatMap((p) => themes.map((theme) => checkPage(p, theme))), checkControls()];
+async function checkOldLinks() {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(10_000);
+  const page = await context.newPage();
+  await page.goto(`${site}/travel-stories/removed-trip/`);
+  // Without any trips, Travel stories itself leads Home.
+  const hasTrips = (await readFile("out/index.html", "utf8")).includes(`href="${base}/travel-stories/"`);
+  await page.waitForURL((url) => url.pathname === (hasTrips ? `${base}/travel-stories/` : `${base}/`));
+  await page.getByRole("heading", { name: hasTrips ? "travel stories" : "hi!", level: 1 }).waitFor();
+  await page.goto(`${site}/no-such-page/`, { waitUntil: "networkidle" });
+  expect((await page.locator("h1").textContent()) === "wrong turn", "A wrong address does not show the not found page");
+  await context.close();
+}
+
+const checks = [...paths.flatMap((p) => themes.map((theme) => checkPage(p, theme))), checkControls(), checkOldLinks()];
 for (const { reason } of await Promise.allSettled(checks)) if (reason) problems.push(reason.message);
 await browser.close();
 server.close();

@@ -1,6 +1,8 @@
+import type { Site } from "./content/rules";
+
 /**
- * The site's pages, in header order. The header and the drawings on Home are
- * both made from this list, so a page is added or removed only here.
+ * The site's pages, in header order. The header, the drawings on Home and the
+ * "next" links are all made from this list, so a page is added or removed only here.
  */
 export const pages = [
   { id: "home", href: "/", label: "home" },
@@ -11,4 +13,14 @@ export const pages = [
   { id: "say-hello", href: "/say-hello/", label: "say hello" },
 ] as const;
 
-export type PageId = (typeof pages)[number]["id"];
+export type Page = (typeof pages)[number];
+export type PageId = Page["id"];
+
+/** The pages to offer visitors: Beyond code and Travel stories only while they have something to show. */
+export function shownPages({ hobbies, trips }: Site): Page[] {
+  return pages.filter(({ id }) => {
+    if (id === "beyond-code") return hobbies.length > 0;
+    if (id === "travel-stories") return trips.length > 0;
+    return true;
+  });
+}
