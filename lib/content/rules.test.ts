@@ -147,3 +147,7 @@ test("a hobby mistake names the hobby and lists the choices", () => {
   );
   expect(() => hobbiesOf([{ drawing: "yoga" }])).toThrow("hobbies > item 1 > caption is missing");
 });
+
+test("dancing has its own drawing", () => {
+  expect(hobbiesOf([{ caption: "dancing", drawing: "dancing" }])[0].drawing).toBe("dancing");
+});

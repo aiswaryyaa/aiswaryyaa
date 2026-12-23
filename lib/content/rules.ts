@@ -37,7 +37,7 @@ const projectSchema = z.strictObject({
 const linkIds = ["cv", "github", "behance"] as const;
 
 /** The drawings a hobby can choose. components/Drawing.tsx holds the art. */
-const hobbyDrawings = ["mountains", "yoga", "swimming", "bicycle", "sketch"] as const;
+const hobbyDrawings = ["mountains", "yoga", "swimming", "bicycle", "dancing", "sketch"] as const;
 
 const linkSchema = z.strictObject({
   id: z.enum(linkIds),

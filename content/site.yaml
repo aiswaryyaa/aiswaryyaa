@@ -115,8 +115,8 @@ journey:
 
 # -------------------------------------------------------------- Beyond code
 # Your hobbies, in the order they show.
-# "drawing" is optional: mountains, yoga, swimming, bicycle or sketch. Without
-# one, the hobby gets a simple default drawing.
+# "drawing" is optional: mountains, yoga, swimming, bicycle, dancing or sketch.
+# Without one, the hobby gets a simple default drawing.
 # "link" is optional: the id of a link from the Links list below.
 #
 #  - caption: a few words
@@ -130,6 +130,8 @@ hobbies:
     drawing: swimming
   - caption: then cycling
     drawing: bicycle
+  - caption: and dancing
+    drawing: dancing
   - caption: i draw too
     drawing: sketch
     link: behance
