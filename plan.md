@@ -65,6 +65,26 @@ Main files: `next.config.ts`, `app/layout.tsx`, `app/globals.css`, `app/<page>/p
 - **One page list** drives the header, Home drawings and "next" links, so a page is added or removed in one place.
 - **Reuse what is real:** a component is shared when a second place needs it, not in case one might. `BoardingPass` and `RouteStop` stay specific to their pages.
 
+## Test-driven development
+
+Every change from step 2 onwards starts with its tests:
+
+1. **Red:** write tests for the new behaviour, run them, and see them fail for the expected reason.
+2. **Green:** write the least code that makes them pass.
+3. **Tidy:** remove duplication and improve names while the tests stay green.
+
+A bug fix starts the same way, with a test that shows the bug.
+
+| What changes | Test | Command |
+| --- | --- | --- |
+| Content rules | Plain data in, expected result out | `npm test` |
+| Components and pages | What a visitor sees and can do, using made-up content, so editing `site.yaml` never breaks a test | `npm test` |
+| Layout, contrast, links, keyboard, themes | The built site in real Chrome | `npm run check` |
+
+- The header and Home were built before this rule, so their tests were added afterwards. Because those tests never failed first, each was checked by breaking the code on purpose in a copy.
+- Tests describe behaviour, not styling or internal structure. How a page looks is reviewed from screenshots.
+- A step is committed only when both commands pass, and its review note lists the tests added.
+
 ## Plugins for decisions
 
 The plugins enabled in `.claude/settings.json` guide decisions at the points below. Each step's review note says which skills were used and what they changed. If their advice conflicts, the order is: your instructions, the PRD, the drafts, then the skill.
@@ -140,7 +160,7 @@ At every step:
 - From step 1: main content within 2.5 seconds in Lighthouse's mobile test, no layout jumps, and page and font sizes noted
 - Keyboard use, visible focus, reduced motion and 200% text; automated accessibility check (axe)
 
-Automated tests for `lib/content/rules.ts`, added with the feature they cover: add, hide and delete a company, city, trip and hobby; between jobs; repeated city; missing required field; empty lists.
+Automated tests, written before the code they cover (see Test-driven development). For `lib/content/rules.ts` they include: add, hide and delete a company, city, trip and hobby; between jobs; repeated city; missing required field; empty lists.
 
 At step 7: try the PRD's growth case (5 companies, 15 stops, 30 trips, 15 hobbies) with temporary data that is not committed.
 
