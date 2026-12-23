@@ -115,6 +115,27 @@ const drawings = {
       </>
     ),
   },
+  dancing: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#F6D9CF" />
+        <path d="M52 142h136" stroke="#1F5C5A" strokeWidth="8" strokeLinecap="round" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M112 100 106 138h-12M130 100l30 14-6 22" fill="none" />
+          <path d="M108 82h26l26 26q-36 14-74 2z" fill="#CFE0F5" />
+          <path d="M108 56q13-7 26 0l1 28h-28z" fill="#E4572E" />
+          <path d="M108 58 86 44 98 20M134 58l28 6 20-20" fill="none" />
+          <circle cx="122" cy="34" r="14" fill="#FFCB47" />
+          <path d="M44 74V48l18-5v26" fill="none" />
+          <circle cx="39" cy="74" r="5" fill={ink} />
+          <circle cx="57" cy="69" r="5" fill={ink} />
+          <path d="M204 96V74l8 6" fill="none" />
+          <circle cx="199" cy="96" r="5" fill={ink} />
+        </g>
+      </>
+    ),
+  },
   sketch: {
     viewBox: "0 0 240 160",
     art: (
