@@ -68,7 +68,7 @@ Follow test-driven development, as set out in `plan.md`: write a failing test, m
 - `getSite()` reads files, so only server components can call it.
 - Links are looked up by id with `<ContentLink id="cv" />`, which shows nothing if the link was removed. A new id needs adding to `linkIds` in `rules.ts`.
 - Links to other sites open in a new tab and say so, with an icon and hidden text. The site's own pages and email links don't. `SmartLink` works this out from the address, so use it (or `ContentLink`, which is built on it) for every link that isn't to one of the site's own pages.
-- A new drawing needs its art in `components/Drawing.tsx`. For hobbies, also add its name to `hobbyDrawings` in `rules.ts` and to the comment in `site.yaml`.
+- A new drawing needs its art in `components/Drawing.tsx`. For hobbies and trips, also add its name to `drawingNames` in `rules.ts` and to the comment in `site.yaml`.
 
 **Pages:** `lib/pages.ts` is the one list of pages. The header and the drawings on Home are made from it.
 

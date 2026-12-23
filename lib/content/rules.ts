@@ -34,10 +34,16 @@ const projectSchema = z.strictObject({
 });
 
 /** The links that pages ask for by id. */
-const linkIds = ["cv", "github", "behance"] as const;
+const linkIds = ["cv", "github", "behance", "instagram"] as const;
 
-/** The drawings a hobby can choose. components/Drawing.tsx holds the art. */
-const hobbyDrawings = ["mountains", "yoga", "swimming", "bicycle", "dancing", "sketch"] as const;
+/** The drawings a hobby or trip can choose. components/Drawing.tsx holds the art. */
+const drawingNames = [
+  "mountains", "yoga", "swimming", "bicycle", "dancing", "sketch",
+  "fort", "peaks", "coffee", "villa", "towers", "beach",
+] as const;
+
+/** Boarding pass colours. app/globals.css holds the shades. */
+const passColours = ["rust", "teal", "navy"] as const;
 
 const linkSchema = z.strictObject({
   id: z.enum(linkIds),
@@ -62,8 +68,17 @@ const siteSchema = z.strictObject({
   hobbies: list(
     z.strictObject({
       caption: text,
-      drawing: optional(z.enum(hobbyDrawings)),
+      drawing: optional(z.enum(drawingNames)),
       link: optional(z.enum(linkIds)),
+      hidden,
+    }),
+  ),
+  trips: list(
+    z.strictObject({
+      destination: text,
+      country: text,
+      line: text,
+      drawing: optional(z.enum(drawingNames)),
       hidden,
     }),
   ),
@@ -75,9 +90,19 @@ type Content = z.infer<typeof siteSchema>;
 export type LinkId = (typeof linkIds)[number];
 export type SiteLink = { label: string; address: string };
 
+type DrawingChoice = (typeof drawingNames)[number] | "default";
+
+export type Trip = {
+  destination: string;
+  country: string;
+  line: string;
+  drawing: DrawingChoice;
+  colour: (typeof passColours)[number];
+};
+
 export type Hobby = {
   caption: string;
-  drawing: (typeof hobbyDrawings)[number] | "default";
+  drawing: DrawingChoice;
   link?: SiteLink;
 };
 
@@ -108,6 +133,7 @@ export type Site = {
     stops: Stop[];
   };
   hobbies: Hobby[];
+  trips: Trip[];
   /** A link that was removed or hidden is not here. */
   links: Partial<Record<LinkId, SiteLink>>;
 };
@@ -122,7 +148,7 @@ export function buildSite(raw: unknown): Site {
     throw contentError(result.error.issues.map((issue) => describeIssue(issue, raw)));
   }
 
-  const { profile, work, journey, hobbies } = result.data;
+  const { profile, work, journey, hobbies, trips } = result.data;
   const companies = visible(work)
     .map((company) => ({ ...company, projects: visible(company.projects) }))
     .filter((company) => company.projects.length > 0);
@@ -160,6 +186,13 @@ export function buildSite(raw: unknown): Site {
       drawing: drawing ?? "default",
       link: link && links[link],
     })),
+    trips: visible(trips).map(({ destination, country, line, drawing }, index) => ({
+      destination,
+      country,
+      line,
+      drawing: drawing ?? "default",
+      colour: passColour(index),
+    })),
     links,
   };
 }
@@ -176,6 +209,11 @@ function roleLine(profile: Content["profile"], companies: Content["work"], city:
     }
   }
   return `${profile.jobTitle}, ${profile.betweenJobs}, ${city}`.toLowerCase();
+}
+
+/** Takes the colours in turn, moving on by one every three so that a grid three wide has no stripes. */
+function passColour(index: number) {
+  return passColours[(index + Math.floor(index / 3)) % passColours.length];
 }
 
 /** Projects are newest first, so the last one is where she started. */
@@ -219,7 +257,7 @@ function locate(path: PropertyKey[], raw: unknown): { place: string; value: unkn
     value = (value as Record<PropertyKey, unknown> | null | undefined)?.[key];
     if (typeof key === "number") {
       const item = value as Record<string, unknown> | null;
-      const name = item?.company ?? item?.title ?? item?.city ?? item?.caption ?? item?.id;
+      const name = item?.company ?? item?.title ?? item?.city ?? item?.caption ?? item?.destination ?? item?.id;
       words.push(name ? `item ${key + 1} (${name})` : `item ${key + 1}`);
     } else {
       words.push(String(key));

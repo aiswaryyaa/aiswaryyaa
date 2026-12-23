@@ -115,8 +115,9 @@ journey:
 
 # -------------------------------------------------------------- Beyond code
 # Your hobbies, in the order they show.
-# "drawing" is optional: mountains, yoga, swimming, bicycle, dancing or sketch.
-# Without one, the hobby gets a simple default drawing.
+# "drawing" is optional. Without one, the hobby gets a simple default drawing.
+# Choose from: mountains, yoga, swimming, bicycle, dancing, sketch, fort, peaks,
+# coffee, villa, towers, beach.
 # "link" is optional: the id of a link from the Links list below.
 #
 #  - caption: a few words
@@ -136,6 +137,43 @@ hobbies:
     drawing: sketch
     link: behance
 
+# ----------------------------------------------------------- Travel stories
+# One boarding pass per trip, in the order they show. Colours are chosen for you.
+# "line" is the places you visited, or a few words.
+# "drawing" is optional, from the same choices as Beyond code.
+#
+# New trip: copy this to where you want it in the list.
+#
+#  - destination: Place
+#    country: Country
+#    line: City one, City two
+#    drawing: beach
+trips:
+  - destination: Rajasthan
+    country: India
+    line: Udaipur, Jodhpur, Jaisalmer, Jaipur
+    drawing: fort
+  - destination: Chikmagalur
+    country: India
+    line: Karnataka
+    drawing: peaks
+  - destination: Coorg
+    country: India
+    line: Karnataka
+    drawing: coffee
+  - destination: Pondicherry
+    country: India
+    line: by the sea
+    drawing: villa
+  - destination: Kuala Lumpur
+    country: Malaysia
+    line: KL
+    drawing: towers
+  - destination: Thailand
+    country: Thailand
+    line: Bangkok, Phuket, Krabi, Phi Phi
+    drawing: beach
+
 # -------------------------------------------------------------------- Links
 # Change an address here once, and every page that uses it follows. Remove or
 # hide a link, and it disappears from every page.
@@ -154,3 +192,6 @@ links:
   - id: behance
     label: see my artwork on behance
     address: https://www.behance.net/aiswaryyaa
+  - id: instagram
+    label: follow my trips on instagram
+    address: https://www.instagram.com/hustlewithoutcache/
