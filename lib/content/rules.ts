@@ -7,8 +7,8 @@ import { z } from "zod";
  */
 
 const text = z.string().trim().min(1);
-/** A label with nothing after it counts as left out. */
-const optionalText = text.nullish().transform((value) => value ?? undefined);
+/** A label with nothing after it, or only spaces, counts as left out. */
+const optionalText = z.string().trim().nullish().transform((value) => value || undefined);
 const month = z
   .string()
   .regex(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/);
@@ -35,6 +35,8 @@ const siteSchema = z.strictObject({
     jobTitle: text,
     betweenJobs: text,
     photoAlt: text,
+    origins: text,
+    nextStop: text,
   }),
   work: list(
     z.strictObject({ company: text, projects: z.array(projectSchema).min(1), hidden }),
@@ -44,10 +46,23 @@ const siteSchema = z.strictObject({
 
 type Content = z.infer<typeof siteSchema>;
 
+export type Stop = {
+  number: number;
+  city: string;
+  note: string;
+  /** True only for the last stop, where she lives now. */
+  isNow: boolean;
+};
+
 export type Site = {
   profile: Content["profile"];
   /** What she does now and where, for Home. */
   roleLine: string;
+  journey: {
+    /** Where she is from and where she is now. */
+    line: string;
+    stops: Stop[];
+  };
 };
 
 /**
@@ -70,7 +85,19 @@ export function buildSite(raw: unknown): Site {
     throw contentError(["journey: the site needs at least one stop. Add one, or remove \"hidden\" from one."]);
   }
 
-  return { profile, roleLine: roleLine(profile, companies, currentStop.city) };
+  return {
+    profile,
+    roleLine: roleLine(profile, companies, currentStop.city),
+    journey: {
+      line: `${profile.origins}, now in ${currentStop.city}`.toLowerCase(),
+      stops: stops.map((stop, index) => ({
+        number: index + 1,
+        city: stop.city,
+        note: stop.note,
+        isNow: stop === currentStop,
+      })),
+    },
+  };
 }
 
 function visible<T extends { hidden: boolean }>(items: T[]): T[] {

@@ -12,7 +12,14 @@ export const project = (changes = {}) => ({
 });
 
 export const content = (changes = {}) => ({
-  profile: { name: "Asha Rao", jobTitle: "developer", betweenJobs: "open to new roles", photoAlt: "Asha smiling" },
+  profile: {
+    name: "Asha Rao",
+    jobTitle: "developer",
+    betweenJobs: "open to new roles",
+    photoAlt: "Asha smiling",
+    origins: "born in Goa",
+    nextStop: "Anywhere warm.",
+  },
   work: [{ company: "Acme", projects: [project()] }],
   journey: [
     { city: "Pune", note: "First." },
