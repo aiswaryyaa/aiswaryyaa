@@ -14,6 +14,10 @@ profile:
   # Shown on Home when no project in the work list ends in "now".
   betweenJobs: open to new roles
   photoAlt: Aiswarya smiling, wearing glasses, with her chin resting on her hand
+  # Top of the Journey page. "now in" and your current city are added for you.
+  origins: born in Kerala, raised in Surat
+  # Shown under "Next stop?" at the end of the Journey page.
+  nextStop: I’m flexible about where I work.
 
 # --------------------------------------------------------------------- Work
 # Newest company first, and newest project first inside each company.
@@ -86,7 +90,8 @@ work:
         tools: Java, Maven
 
 # ------------------------------------------------------------------ Journey
-# Oldest first. The last stop is where you live now, and Home shows its city.
+# Oldest first. The last stop is where you live now: it is marked "here now",
+# and Home shows its city. Stops are numbered for you.
 #
 # Moved city: copy this to the end of the list.
 #

@@ -39,8 +39,10 @@ test("a mistake names the item and says how to fix it", () => {
 });
 
 test("an optional detail can be left blank", () => {
-  const work = [{ company: "Acme", projects: [project({ tools: null })] }];
-  expect(() => buildSite(content({ work }))).not.toThrow();
+  for (const tools of [null, "", " "]) {
+    const work = [{ company: "Acme", projects: [project({ tools })] }];
+    expect(() => buildSite(content({ work }))).not.toThrow();
+  }
 });
 
 test("at least one visible stop is required", () => {
@@ -50,4 +52,31 @@ test("at least one visible stop is required", () => {
 test("a mistake lists every problem at once", () => {
   const journey = [{ city: "Pune" }, { note: "Second." }];
   expect(() => buildSite(content({ journey }))).toThrow(/item 1 \(Pune\) > note is missing[\s\S]*item 2 > city is missing/);
+});
+
+const stop = (city: string, changes = {}) => ({ city, note: `About ${city}.`, ...changes });
+const stopsOf = (journey: unknown[]) => buildSite(content({ journey })).journey.stops;
+
+test("stops are numbered in order and only the last is where she is now", () => {
+  expect(stopsOf([stop("Pune"), stop("Oslo")])).toEqual([
+    { number: 1, city: "Pune", note: "About Pune.", isNow: false },
+    { number: 2, city: "Oslo", note: "About Oslo.", isNow: true },
+  ]);
+});
+
+test("without its last stop, the one before becomes where she is now", () => {
+  const { journey, roleLine } = buildSite(content({ journey: [stop("Pune"), stop("Rome"), stop("Oslo", { hidden: true })] }));
+  expect(journey.stops.map(({ city, isNow }) => [city, isNow])).toEqual([["Pune", false], ["Rome", true]]);
+  expect(journey.line).toBe("born in goa, now in rome");
+  expect(roleLine).toContain("rome");
+});
+
+test("hiding a middle stop closes the gap in the numbers", () => {
+  const stops = stopsOf([stop("Pune"), stop("Rome", { hidden: true }), stop("Oslo")]);
+  expect(stops.map(({ number, city }) => [number, city])).toEqual([[1, "Pune"], [2, "Oslo"]]);
+});
+
+test("the same city can be two stops", () => {
+  const stops = stopsOf([stop("Pune"), stop("Oslo"), stop("Pune")]);
+  expect(stops.map(({ number, city, isNow }) => [number, city, isNow])).toEqual([[1, "Pune", false], [2, "Oslo", false], [3, "Pune", true]]);
 });

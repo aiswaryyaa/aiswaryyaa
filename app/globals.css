@@ -358,6 +358,80 @@ main {
 .pick-boarding-pass { transform: rotate(4deg); }
 .pick-paper-plane { transform: rotate(-2deg); }
 
+/* ---------------------------------------------------------------- Journey */
+.route {
+  max-width: 480px;
+  margin: 0 auto 56px;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding-bottom: 32px;
+}
+
+/* The dotted line from this stop's marker to the next one. */
+.stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 19px;
+  border-left: 3px dashed var(--accent);
+}
+
+.stop h2 {
+  font-size: 2.2em;
+}
+
+.stop-marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stop-now {
+  padding-bottom: 88px;
+}
+
+.stop-now .stop-marker {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.stop-tag {
+  color: var(--accent);
+  font-family: var(--font-typewriter);
+  font-weight: 700;
+}
+
+.stop-plane {
+  position: absolute;
+  bottom: 24px;
+  left: 3px;
+  width: 35px;
+  padding: 3px 0;
+  background: var(--background);
+  fill: var(--accent);
+  rotate: 180deg;
+}
+
+.stop-next {
+  padding-bottom: 0;
+  color: var(--soft);
+}
+
+.stop-next .stop-marker {
+  border-style: dashed;
+}
+
 /* ---------------------------------------------------------- Small screens */
 @media (max-width: 1080px) {
   .nav {
