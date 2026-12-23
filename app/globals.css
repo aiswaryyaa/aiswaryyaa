@@ -359,8 +359,10 @@ main {
 .pick-paper-plane { transform: rotate(-2deg); }
 
 .content-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: var(--tap);
   font-weight: 700;
   text-decoration: underline var(--accent) 2px;

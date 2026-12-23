@@ -85,6 +85,17 @@ A bug fix starts the same way, with a test that shows the bug.
 - Tests describe behaviour, not styling or internal structure. How a page looks is reviewed from screenshots.
 - A step is committed only when both commands pass, and its review note lists the tests added.
 
+## Where links open
+
+| Link | Opens in | Why |
+| --- | --- | --- |
+| Another site: CV, GitHub, LinkedIn, Instagram, Behance | New tab | Visitors keep their place on the portfolio |
+| The site's own pages: menu, drawings, "next" links | Same tab | The back button keeps working, as people expect |
+| Email | The mail app | There is no page to open |
+
+- **What the plugins say:** `ux-heuristics` is the only one that covers this. It counts a new tab as a problem when people expect the same tab. So each link that opens one shows a small icon, and tells screen readers "(opens in a new tab)".
+- **One place:** `ContentLink` applies this from the address, so nothing needs setting per link. The Behance polaroid (step 4), Instagram link (step 5) and contact cards (step 6) must follow the same rule.
+
 ## Plugins for decisions
 
 The plugins enabled in `.claude/settings.json` guide decisions at the points below. Each step's review note says which skills were used and what they changed. If their advice conflicts, the order is: your instructions, the PRD, the drafts, then the skill.

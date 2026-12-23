@@ -8,9 +8,18 @@ vi.mock("@/lib/content", () => ({ getSite }));
 
 beforeEach(() => getSite.mockReturnValue(site()));
 
-test("shows the link's label and address", () => {
+test("opens another site in a new tab, and says so", () => {
   render(<ContentLink id="cv" />);
-  expect(screen.getByRole("link", { name: "see my cv" }).getAttribute("href")).toBe("https://example.com/cv");
+  const link = screen.getByRole("link", { name: "see my cv (opens in a new tab)" });
+  expect(link.getAttribute("href")).toBe("https://example.com/cv");
+  expect(link.getAttribute("target")).toBe("_blank");
+  expect(link.getAttribute("rel")).toBe("noopener");
+});
+
+test("an email address opens the mail app, not a new tab", () => {
+  getSite.mockReturnValue(site({ links: [{ id: "cv", label: "email me", address: "mailto:asha@example.com" }] }));
+  render(<ContentLink id="cv" />);
+  expect(screen.getByRole("link", { name: "email me" }).hasAttribute("target")).toBe(false);
 });
 
 test("shows nothing once the link is removed", () => {
