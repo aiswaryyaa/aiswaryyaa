@@ -20,7 +20,7 @@ export default function BeyondCode() {
         {getSite().hobbies.map((hobby, index) => (
           <li key={index}>
             <Polaroid caption={<Caption {...hobby} />}>
-              <Drawing name={hobby.drawing} />
+              <Drawing name={hobby.drawing} fill />
             </Polaroid>
           </li>
         ))}

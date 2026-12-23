@@ -30,10 +30,15 @@ export const content = (changes = {}) => ({
     { caption: "i draw too", drawing: "sketch", link: "behance" },
     { caption: "chess" },
   ],
+  trips: [
+    { destination: "Hampi", country: "India", line: "ruins and boulders", drawing: "fort" },
+    { destination: "Bali", country: "Indonesia", line: "Ubud, Canggu" },
+  ],
   links: [
     { id: "cv", label: "see my cv", address: "https://example.com/cv" },
     { id: "github", label: "my code", address: "https://example.com/code" },
     { id: "behance", label: "see my artwork", address: "https://example.com/art" },
+    { id: "instagram", label: "follow my trips", address: "https://example.com/trips" },
   ],
   ...changes,
 });

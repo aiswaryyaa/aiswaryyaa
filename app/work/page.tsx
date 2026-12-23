@@ -11,7 +11,7 @@ export default function Work() {
   return (
     <>
       <PageIntro title="things i’ve built" line="where i’ve worked and what i worked on, newest first" />
-      <div className="work-links">
+      <div className="link-row">
         <ContentLink id="cv" />
         <ContentLink id="github" />
       </div>

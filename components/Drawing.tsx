@@ -149,6 +149,87 @@ const drawings = {
       </>
     ),
   },
+  fort: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#FFF6E5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="196" cy="38" r="17" fill="#FFCB47" />
+          <path d="M-6 190v-34q126-42 252 0v34z" fill="#E7DCCB" />
+          <path d="M36 146V84h12V70h12v14h12V70h12v14h12v18h48V84h12V70h12v14h12V70h12v14h12v62q-84-26-168 0z" fill="#E59A6F" />
+          <path d="M106 134v-14q14-20 28 0v14" fill="#2B1A10" />
+        </g>
+      </>
+    ),
+  },
+  peaks: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#DCEBD5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M-6 190 84 44l48 72 30-40 90 114z" fill="#fff" />
+          <path d="m62 80 20 14 20-22M144 100l16 10 16-14" fill="none" />
+          <circle cx="196" cy="40" r="17" fill="#FFCB47" />
+        </g>
+      </>
+    ),
+  },
+  coffee: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#DCEBD5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M-6 120q60-50 128-4t124-20v100H-6z" fill="#7FB58A" />
+          <path d="M-6 152q70-30 130 0t122-4v40H-6z" fill="#1F5C5A" />
+          <path d="M92 76h56v26a28 28 0 0 1-56 0zM148 82h8a12 12 0 0 1 0 24h-10" fill="#fff" />
+          <path d="M108 62q-8-10 0-20M128 62q-8-10 0-20" fill="none" />
+        </g>
+      </>
+    ),
+  },
+  villa: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#CFE0F5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M48 190V72h144v118z" fill="#FFCB47" />
+          <path d="M36 72h168l-14-22H50z" fill="#fff" />
+          <path d="M68 112V96q12-16 24 0v16zM148 112V96q12-16 24 0v16zM104 190v-44q16-22 32 0v44z" fill="#fff" />
+          <path d="M48 128h144" fill="none" />
+        </g>
+      </>
+    ),
+  },
+  towers: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#CFE0F5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M62 190V76l12-18 6-32 6 32 12 18v114zM142 190V76l12-18 6-32 6 32 12 18v114z" fill="#C9CEDA" />
+          <path d="M98 112h44M62 100h36M62 126h36M62 152h36M142 100h36M142 126h36M142 152h36" fill="none" />
+        </g>
+      </>
+    ),
+  },
+  beach: {
+    viewBox: "0 0 240 180",
+    art: (
+      <>
+        <rect width="240" height="180" fill="#CFE0F5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="60" cy="48" r="20" fill="#FFCB47" />
+          <path d="M-6 130q60-22 126 0t126 0v60H-6z" fill="#FFF6E5" />
+          <path d="M168 134q-2-42 8-70" fill="none" />
+          <path d="M176 64q-30-18-46 8 26-12 46-8 28-20 44 6-22-10-44-6-10 18-4 38 10-18 4-38z" fill="#7FB58A" />
+        </g>
+      </>
+    ),
+  },
   // For anything without its own drawing yet.
   default: {
     viewBox: "0 0 240 160",
@@ -164,11 +245,14 @@ const drawings = {
 
 export type DrawingName = keyof typeof drawings;
 
-/** One of the site's drawings, by name. Drawings only decorate, so screen readers skip them. */
-export function Drawing({ name }: { name: DrawingName }) {
+/**
+ * One of the site's drawings, by name. Drawings only decorate, so screen readers skip them.
+ * With `fill`, it fills the shape its frame sets, and the edges are cropped if needed.
+ */
+export function Drawing({ name, fill = false }: { name: DrawingName; fill?: boolean }) {
   const { viewBox, art } = drawings[name];
   return (
-    <svg className="drawing" viewBox={viewBox} aria-hidden="true">
+    <svg className="drawing" viewBox={viewBox} preserveAspectRatio={fill ? "xMidYMid slice" : undefined} aria-hidden="true">
       {art}
     </svg>
   );

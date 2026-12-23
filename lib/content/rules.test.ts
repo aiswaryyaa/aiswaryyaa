@@ -113,7 +113,7 @@ test("a link mistake names the link and says how to fix it", () => {
   expect(() => buildSite(link({ address: "example.com/cv" }))).toThrow(
     'links > item 1 (cv) > address is "example.com/cv". Start it with "https://" or "mailto:".',
   );
-  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github, behance.');
+  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github, behance, instagram.');
 });
 
 test("two links with the same id are a mistake, unless one is hidden", () => {
@@ -150,4 +150,30 @@ test("a hobby mistake names the hobby and lists the choices", () => {
 
 test("dancing has its own drawing", () => {
   expect(hobbiesOf([{ caption: "dancing", drawing: "dancing" }])[0].drawing).toBe("dancing");
+});
+
+const trip = (changes = {}) => ({ destination: "Bali", country: "Indonesia", line: "Ubud", ...changes });
+const tripsOf = (trips: unknown) => buildSite(content({ trips })).trips;
+
+test("a trip without a drawing gets the default one", () => {
+  expect(tripsOf([trip({ drawing: "beach" }), trip()]).map(({ drawing }) => drawing)).toEqual(["beach", "default"]);
+});
+
+test("hidden trips are left out, and the list can be empty", () => {
+  const trips = [trip({ hidden: true }), trip({ destination: "Rome" })];
+  expect(tripsOf(trips).map(({ destination }) => destination)).toEqual(["Rome"]);
+  expect(tripsOf(null)).toEqual([]);
+});
+
+test("neighbouring trips never share a colour, in one column or three", () => {
+  const colours = tripsOf(Array.from({ length: 30 }, () => trip())).map(({ colour }) => colour);
+  expect(new Set(colours).size).toBe(3);
+  colours.forEach((colour, index) => {
+    expect(colour).not.toBe(colours[index + 1]);
+    expect(colour).not.toBe(colours[index + 3]);
+  });
+});
+
+test("a trip mistake names the trip", () => {
+  expect(() => tripsOf([trip({ country: undefined })])).toThrow("trips > item 1 (Bali) > country is missing");
 });

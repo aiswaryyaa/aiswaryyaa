@@ -94,7 +94,7 @@ A bug fix starts the same way, with a test that shows the bug.
 | Email | The mail app | There is no page to open |
 
 - **What the plugins say:** `ux-heuristics` is the only one that covers this. It counts a new tab as a problem when people expect the same tab. So each link that opens one shows a small icon, and tells screen readers "(opens in a new tab)".
-- **One place:** `SmartLink` applies this from the address, so nothing needs setting per link. `ContentLink` and the Behance polaroid use it; the Instagram link (step 5) and contact cards (step 6) will too.
+- **One place:** `SmartLink` applies this from the address, so nothing needs setting per link. `ContentLink`, which shows the CV, GitHub and Instagram links, and the Behance polaroid use it; the contact cards (step 6) will too.
 
 ## Plugins for decisions
 
@@ -154,7 +154,7 @@ After that, one commit per step. **I stop after each step from 1 onwards so you 
 
 **4. Beyond code:** polaroids, with a default drawing for hobbies without a picture. Hobbies choose from the site's drawings; own photos come with trip photos in release 2.
 
-**5. Travel stories:** the six boarding passes, colours in turn, with a default drawing. Trip photo pages are release 2 in the PRD, so not included.
+**5. Travel stories:** the six boarding passes, colours in turn, with a default drawing. Trip photos, dates and memories are release 2 in the PRD, so not included.
 
 **6. Say hello:** contact cards from the links list. Build fails if no contact method is left.
 
