@@ -79,6 +79,7 @@ The address `/aiswaryyaa` is set in two places that must match: `basePath` in `n
 **Pages:** `lib/pages.ts` is the one list of pages. The header, the drawings on Home and the "next" links are made from it.
 
 - `shownPages()` leaves out Beyond code or Travel stories while its list is empty. Use it, not `pages`, for anything visitors see.
+- On phones (760px and under) the drawings on Home are the menu. The header has no menu on Home, and only a home icon on the other pages. `npm run check` covers this.
 - The file of an empty page is still exported, and sends visitors Home. The "not found" page sends any address under `/travel-stories/` to Travel stories.
 
 **Styling:** plain CSS in `app/globals.css`, with shared values as variables at the top. Dark theme changes only those variables, through `data-theme` on `<html>`, which the script in `lib/theme.ts` sets before the first paint. Drawings and polaroids keep their paper colours in both themes.

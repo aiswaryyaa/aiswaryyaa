@@ -124,6 +124,8 @@ The sales, strategy, team and most product plugins are for running a business, s
 | `web-typography` | Font size budget, cut-down greeting fonts, line length limit |
 | `high-perf-browser` | Photo handling above; speed measured from step 1, not only at the end |
 
+**Phone header, changed after launch:** the six-link menu took up 214px at the top of every page. On phones the drawings on Home are now the menu, and the other pages show a home icon beside the theme button. Tablets and computers keep the full menu.
+
 **Two of these differ from your draft:** it hides your name in the header on wide screens, and it lifts polaroids and boarding passes on hover even though most of them don't open anything.
 
 **Advice not taken:** `web-typography` suggests at most two typefaces and `frontend-design` is wary of typewriter labels, but the PRD asks for handwriting, typewriter and a readable body font. `ux-heuristics` looks for a search box, which six short pages don't need.
