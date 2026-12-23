@@ -115,3 +115,10 @@ test("a link mistake names the link and says how to fix it", () => {
   );
   expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github.');
 });
+
+test("two links with the same id are a mistake, unless one is hidden", () => {
+  const cv = { id: "cv", label: "see my cv", address: "https://example.com/new" };
+  const old = { ...cv, address: "https://example.com/old" };
+  expect(() => buildSite(content({ links: [cv, old] }))).toThrow('links: "cv" is there more than once. Keep one, or hide the others.');
+  expect(buildSite(content({ links: [cv, { ...old, hidden: true }] })).links.cv?.address).toBe(cv.address);
+});

@@ -8,7 +8,7 @@ export const themeScript = `(() => {
   const root = document.documentElement;
   const device = matchMedia("(prefers-color-scheme: dark)");
   const saved = () => { try { return localStorage.getItem("${themeKey}"); } catch { return null; } };
-  const apply = () => { root.dataset.theme = saved() || (device.matches ? "dark" : "light"); };
+  const apply = () => { root.dataset.theme = saved() || root.dataset.chosenTheme || (device.matches ? "dark" : "light"); };
   apply();
   device.addEventListener("change", apply);
 })();`;
