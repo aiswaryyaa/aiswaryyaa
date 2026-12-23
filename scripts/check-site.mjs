@@ -52,7 +52,7 @@ async function checkPage(pagePath, theme) {
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(extra <= 0, `${label}: scrolls sideways by ${extra}px`);
     const small = await page.$$eval("header a:not(.skip-link), header button", (all) =>
-      all.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent));
+      all.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).map((e) => e.textContent));
     expect(small.length === 0, `${label}: under 44px tall: ${small}`);
     if (width === 390 || width === 1440) {
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -105,6 +105,31 @@ async function checkControls() {
   await context.close();
 }
 
+// On phones the drawings on Home are the menu, so the header keeps only a way back to them.
+async function checkPhoneHeader() {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(10_000);
+  const page = await context.newPage();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const pagePath of paths) {
+      await page.goto(site + pagePath, { waitUntil: "networkidle" });
+      const label = `${pagePath} ${width}px`;
+      const links = await page.locator("nav").getByRole("link").allTextContents();
+      const wanted = pagePath === "/" ? "" : "home";
+      expect(links.join() === wanted, `${label}: the header menu shows "${links}" instead of "${wanted}"`);
+      const { height } = await page.locator("header").boundingBox();
+      expect(height <= 80, `${label}: the header takes more than one row (${height}px)`);
+    }
+  }
+  await page.goto(`${site}/work/`, { waitUntil: "networkidle" });
+  await page.locator("nav").getByRole("link", { name: "home" }).click();
+  await page.waitForURL((url) => url.pathname === `${base}/`);
+  await page.locator("main").getByRole("link", { name: "journey" }).click();
+  await page.waitForURL("**/journey/");
+  await context.close();
+}
+
 async function checkOldLinks() {
   const context = await browser.newContext();
   context.setDefaultTimeout(10_000);
@@ -119,7 +144,7 @@ async function checkOldLinks() {
   await context.close();
 }
 
-const checks = [...paths.flatMap((p) => themes.map((theme) => checkPage(p, theme))), checkControls(), checkOldLinks()];
+const checks = [...paths.flatMap((p) => themes.map((theme) => checkPage(p, theme))), checkControls(), checkPhoneHeader(), checkOldLinks()];
 for (const { reason } of await Promise.allSettled(checks)) if (reason) problems.push(reason.message);
 await browser.close();
 server.close();

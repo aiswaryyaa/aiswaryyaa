@@ -32,7 +32,7 @@ export default function Home() {
           <img
             src={photoLarge.src}
             srcSet={`${photoSmall.src} 320w, ${photoLarge.src} 640w`}
-            sizes="(max-width: 760px) 146px, 236px"
+            sizes="(max-width: 760px) 206px, 236px"
             width={photoLarge.width}
             height={photoLarge.height}
             alt={profile.photoAlt}

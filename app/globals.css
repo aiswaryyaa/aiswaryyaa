@@ -670,65 +670,86 @@ main {
 }
 
 @media (max-width: 760px) {
+  /* The drawings on Home are the menu here, so the header keeps only a way back to them. */
+  .header {
+    gap: 4px;
+  }
+
   .nav {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-around;
-    margin: 0;
-    padding: 6px 0;
-    border-block: 1px solid var(--line);
+    order: 0;
+    flex: none;
+    margin: 0 0 0 auto;
+  }
+
+  .nav:has(a:first-child[aria-current]),
+  .nav a:not(:first-child) {
+    display: none;
   }
 
   .nav a {
-    flex-direction: column;
-    gap: 4px;
-    min-height: 58px;
-    padding: 6px 0;
-    font-size: 0.9rem;
-    text-align: center;
-    white-space: normal;
+    justify-content: center;
+    width: var(--tap);
+    padding: 0;
   }
 
-  .nav a[aria-current] span {
-    text-underline-offset: 4px;
+  .nav a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .nav .icon {
+    width: 24px;
+    height: 24px;
   }
 
   .hello {
     flex-direction: column;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
     text-align: center;
   }
 
   .hello .polaroid {
-    width: 170px;
+    width: 230px;
+  }
+
+  .hello-words p:not(.greetings) {
+    margin-inline: auto;
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+
+  .hello-words .soft {
+    margin-top: 14px;
   }
 
   .greetings {
     justify-content: center;
+    gap: 4px 6px;
+    font-size: 0.9rem;
   }
 
-  /* Three drawings, then two centred below them. With four, two rows of two. */
+  /* Rows of two. If the last drawing is alone in its row, it sits in the middle. */
   .picks {
     grid-auto-flow: row;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 28px 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
   }
 
-  .picks li {
+  .picks li:last-child:nth-child(odd) {
     grid-column: span 2;
   }
 
-  .picks:not(:has(li:only-child, li:nth-child(3):last-child)) li:nth-last-child(-n + 2),
-  .picks:has(li:nth-child(4):last-child) li {
-    grid-column: span 3;
-  }
-
   .pick {
-    font-size: 1.2rem;
+    gap: 10px;
+    font-size: 1.4rem;
+    transform: none;
   }
 
   .pick .drawing {
-    height: 54px;
+    height: 60px;
   }
 }
 
