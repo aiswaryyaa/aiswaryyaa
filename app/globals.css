@@ -295,6 +295,39 @@ main {
   font: 700 1.6em/1.1 var(--font-handwriting);
 }
 
+.polaroid .drawing {
+  margin-bottom: 10px;
+}
+
+/* A polaroid with a link: all of it can be clicked, not just the caption. */
+.polaroid-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.polaroid-link {
+  text-decoration: underline #a33b14 2px;
+  text-underline-offset: 6px;
+}
+
+.polaroid-link .icon {
+  display: inline-block;
+}
+
+.polaroid:has(.polaroid-link) {
+  position: relative;
+}
+
+.polaroid:has(.polaroid-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.polaroid-link:focus-visible {
+  outline: none;
+}
+
 /* ------------------------------------------------------------------- Home */
 .hello {
   display: flex;
@@ -509,6 +542,24 @@ main {
   font-family: var(--font-typewriter);
 }
 
+/* ------------------------------------------------------------ Beyond code */
+.hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px 28px;
+  margin-bottom: 56px;
+}
+
+.hobbies li {
+  flex: 0 1 320px;
+  rotate: -2deg;
+}
+
+.hobbies li:nth-child(even) {
+  rotate: 2deg;
+}
+
 /* ---------------------------------------------------------- Small screens */
 @media (max-width: 1080px) {
   .nav {
@@ -584,6 +635,7 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .nav a,
   .nav .icon,
+  .polaroid,
   .pick,
   .pick .drawing {
     transition: translate 0.3s, rotate 0.3s, scale 0.2s;
@@ -605,6 +657,10 @@ main {
   .pick-paper-plane:hover .drawing {
     translate: 16px -14px;
     rotate: -8deg;
+  }
+
+  .polaroid:has(.polaroid-link):hover {
+    translate: 0 -8px;
   }
 
   .page-turn {

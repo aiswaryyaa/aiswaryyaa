@@ -69,6 +69,76 @@ const drawings = {
       </>
     ),
   },
+  mountains: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#CFE0F5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="188" cy="40" r="17" fill="#FFCB47" />
+          <path d="M-6 166 70 50l44 62 28-34 104 88z" fill="#DCEBD5" />
+          <path d="m52 78 18 12 16-16" fill="none" />
+        </g>
+        <path d="M20 156c50-24 90 4 128-14s54-8 80-14" fill="none" stroke="#A33B14" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round" />
+      </>
+    ),
+  },
+  yoga: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#FFF6E5" />
+        <path d="M36 138h168" stroke="#1F5C5A" strokeWidth="10" strokeLinecap="round" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="120" cy="38" r="14" fill="#FFCB47" />
+          <path d="M104 60q16-8 32 0l5 46H99z" fill="#E4572E" />
+          <path d="M104 64 78 92l-12 28M136 64l26 28 12 28" fill="none" />
+          <path d="M99 106c-22 4-40 14-34 22 8 8 50-4 55-8 5 4 47 16 55 8 6-8-12-18-34-22z" fill="#CFE0F5" />
+        </g>
+      </>
+    ),
+  },
+  swimming: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#CFE0F5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M40 104q36-26 92-14l14 16z" fill="#E4572E" />
+          <path d="M126 96 142 50l46 40" fill="none" strokeWidth="20" />
+          <path d="M126 96 142 50l46 40" fill="none" stroke="#FFCB47" strokeWidth="12" />
+          <circle cx="154" cy="88" r="17" fill="#FFCB47" />
+          <path d="M137 86a17 17 0 0 1 34 0z" fill="#1F5C5A" />
+          <path d="M-4 104q16-14 31 0t31 0 31 0 31 0 31 0 31 0 31 0 31 0v64H-4z" fill="#8FBBD9" />
+        </g>
+        <path d="M24 134q12-9 24 0t24 0M136 136q12-9 24 0t24 0" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+      </>
+    ),
+  },
+  sketch: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#DCEBD5" />
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M38 28h120v106H38z" fill="#fff" transform="rotate(-4 98 80)" />
+          <path d="M58 108c14-40 26-40 32-14s20 10 34-28" fill="none" stroke="#A33B14" strokeWidth="5" />
+          <path d="m126 66 8-24 62-30 14 24-62 34z" fill="#FFCB47" transform="rotate(8 160 40)" />
+        </g>
+      </>
+    ),
+  },
+  // For anything without its own drawing yet.
+  default: {
+    viewBox: "0 0 240 160",
+    art: (
+      <>
+        <rect width="240" height="160" fill="#FFF6E5" />
+        <path d="m120 32 15 32 35 4-26 24 7 35-31-17-31 17 7-35-26-24 35-4z" fill="#FFCB47" stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M44 40v16M36 48h16M196 108v16M188 116h16" stroke="#A33B14" strokeWidth="4" strokeLinecap="round" />
+      </>
+    ),
+  },
 } satisfies Record<string, { viewBox: string; art: ReactNode }>;
 
 export type DrawingName = keyof typeof drawings;
