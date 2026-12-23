@@ -113,6 +113,27 @@ journey:
   - city: Singapore
     note: An internal opening.
 
+# -------------------------------------------------------------- Beyond code
+# Your hobbies, in the order they show.
+# "drawing" is optional: mountains, yoga, swimming, bicycle or sketch. Without
+# one, the hobby gets a simple default drawing.
+# "link" is optional: the id of a link from the Links list below.
+#
+#  - caption: a few words
+#    drawing: bicycle
+hobbies:
+  - caption: time to travel
+    drawing: mountains
+  - caption: yoga, where it started
+    drawing: yoga
+  - caption: then swimming
+    drawing: swimming
+  - caption: then cycling
+    drawing: bicycle
+  - caption: i draw too
+    drawing: sketch
+    link: behance
+
 # -------------------------------------------------------------------- Links
 # Change an address here once, and every page that uses it follows. Remove or
 # hide a link, and it disappears from every page.
@@ -128,3 +149,6 @@ links:
   - id: github
     label: my code on github
     address: https://github.com/aiswaryyaa
+  - id: behance
+    label: see my artwork on behance
+    address: https://www.behance.net/aiswaryyaa

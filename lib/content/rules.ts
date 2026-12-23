@@ -8,7 +8,11 @@ import { z } from "zod";
 
 const text = z.string().trim().min(1);
 /** A label with nothing after it, or only spaces, counts as left out. */
-const optionalText = z.string().trim().nullish().transform((value) => value || undefined);
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(
+    (value) => (value === null || (typeof value === "string" && !value.trim()) ? undefined : value),
+    schema.optional(),
+  );
 const month = z
   .string()
   .regex(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/);
@@ -25,12 +29,15 @@ const projectSchema = z.strictObject({
   from: month,
   to: z.union([z.literal("now"), month]),
   points: z.array(text).min(1),
-  tools: optionalText,
+  tools: optional(text),
   hidden,
 });
 
 /** The links that pages ask for by id. */
-const linkIds = ["cv", "github"] as const;
+const linkIds = ["cv", "github", "behance"] as const;
+
+/** The drawings a hobby can choose. components/Drawing.tsx holds the art. */
+const hobbyDrawings = ["mountains", "yoga", "swimming", "bicycle", "sketch"] as const;
 
 const linkSchema = z.strictObject({
   id: z.enum(linkIds),
@@ -52,12 +59,27 @@ const siteSchema = z.strictObject({
     z.strictObject({ company: text, projects: z.array(projectSchema).min(1), hidden }),
   ),
   journey: list(z.strictObject({ city: text, note: text, hidden })),
+  hobbies: list(
+    z.strictObject({
+      caption: text,
+      drawing: optional(z.enum(hobbyDrawings)),
+      link: optional(z.enum(linkIds)),
+      hidden,
+    }),
+  ),
   links: list(linkSchema),
 });
 
 type Content = z.infer<typeof siteSchema>;
 
 export type LinkId = (typeof linkIds)[number];
+export type SiteLink = { label: string; address: string };
+
+export type Hobby = {
+  caption: string;
+  drawing: (typeof hobbyDrawings)[number] | "default";
+  link?: SiteLink;
+};
 
 export type Company = {
   company: string;
@@ -85,8 +107,9 @@ export type Site = {
     line: string;
     stops: Stop[];
   };
+  hobbies: Hobby[];
   /** A link that was removed or hidden is not here. */
-  links: Partial<Record<LinkId, { label: string; address: string }>>;
+  links: Partial<Record<LinkId, SiteLink>>;
 };
 
 /**
@@ -99,7 +122,7 @@ export function buildSite(raw: unknown): Site {
     throw contentError(result.error.issues.map((issue) => describeIssue(issue, raw)));
   }
 
-  const { profile, work, journey, links } = result.data;
+  const { profile, work, journey, hobbies } = result.data;
   const companies = visible(work)
     .map((company) => ({ ...company, projects: visible(company.projects) }))
     .filter((company) => company.projects.length > 0);
@@ -109,11 +132,15 @@ export function buildSite(raw: unknown): Site {
     throw contentError(["journey: the site needs at least one stop. Add one, or remove \"hidden\" from one."]);
   }
 
-  const shownLinks = visible(links);
+  const shownLinks = visible(result.data.links);
   const repeated = linkIds.filter((id) => shownLinks.filter((link) => link.id === id).length > 1);
   if (repeated.length > 0) {
     throw contentError(repeated.map((id) => `links: "${id}" is there more than once. Keep one, or hide the others.`));
   }
+
+  const links: Site["links"] = Object.fromEntries(
+    shownLinks.map(({ id, label, address }) => [id, { label, address }]),
+  );
 
   return {
     profile,
@@ -128,7 +155,12 @@ export function buildSite(raw: unknown): Site {
         isNow: stop === currentStop,
       })),
     },
-    links: Object.fromEntries(shownLinks.map(({ id, label, address }) => [id, { label, address }])),
+    hobbies: visible(hobbies).map(({ caption, drawing, link }) => ({
+      caption,
+      drawing: drawing ?? "default",
+      link: link && links[link],
+    })),
+    links,
   };
 }
 
@@ -174,7 +206,7 @@ function describeIssue(issue: z.core.$ZodIssue, raw: unknown): string {
     return `${place} is "${value}". Write it like "Jul 2026"${now}.`;
   }
   if (field === "address") return `${place} is "${value}". Start it with "https://" or "mailto:".`;
-  if (field === "id") return `${place} is "${value}". Use one of: ${linkIds.join(", ")}.`;
+  if (issue.code === "invalid_value") return `${place} is "${value}". Use one of: ${issue.values.join(", ")}.`;
   if (Array.isArray(value)) return `${place} is empty. Add at least one item.`;
   return `${place} is not in the expected form (${issue.message}).`;
 }
@@ -187,7 +219,7 @@ function locate(path: PropertyKey[], raw: unknown): { place: string; value: unkn
     value = (value as Record<PropertyKey, unknown> | null | undefined)?.[key];
     if (typeof key === "number") {
       const item = value as Record<string, unknown> | null;
-      const name = item?.company ?? item?.title ?? item?.city ?? item?.id;
+      const name = item?.company ?? item?.title ?? item?.city ?? item?.caption ?? item?.id;
       words.push(name ? `item ${key + 1} (${name})` : `item ${key + 1}`);
     } else {
       words.push(String(key));

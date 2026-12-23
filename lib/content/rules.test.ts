@@ -113,7 +113,7 @@ test("a link mistake names the link and says how to fix it", () => {
   expect(() => buildSite(link({ address: "example.com/cv" }))).toThrow(
     'links > item 1 (cv) > address is "example.com/cv". Start it with "https://" or "mailto:".',
   );
-  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github.');
+  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github, behance.');
 });
 
 test("two links with the same id are a mistake, unless one is hidden", () => {
@@ -121,4 +121,29 @@ test("two links with the same id are a mistake, unless one is hidden", () => {
   const old = { ...cv, address: "https://example.com/old" };
   expect(() => buildSite(content({ links: [cv, old] }))).toThrow('links: "cv" is there more than once. Keep one, or hide the others.');
   expect(buildSite(content({ links: [cv, { ...old, hidden: true }] })).links.cv?.address).toBe(cv.address);
+});
+
+const hobbiesOf = (hobbies: unknown, changes = {}) => buildSite(content({ hobbies, ...changes })).hobbies;
+
+test("a hobby without a drawing gets the default one", () => {
+  const hobbies = [{ caption: "yoga", drawing: "yoga" }, { caption: "chess" }, { caption: "go", drawing: null }, { caption: "judo", drawing: "" }];
+  expect(hobbiesOf(hobbies).map(({ drawing }) => drawing)).toEqual(["yoga", "default", "default", "default"]);
+});
+
+test("a hobby uses its link's address, and loses it when the link goes", () => {
+  const hobbies = [{ caption: "i draw too", drawing: "sketch", link: "behance" }];
+  expect(hobbiesOf(hobbies)[0].link).toEqual({ label: "see my artwork", address: "https://example.com/art" });
+  expect(hobbiesOf(hobbies, { links: null })[0].link).toBeUndefined();
+});
+
+test("hidden hobbies are left out, and the list can be empty", () => {
+  expect(hobbiesOf([{ caption: "yoga", hidden: true }, { caption: "chess" }]).map(({ caption }) => caption)).toEqual(["chess"]);
+  expect(hobbiesOf(null)).toEqual([]);
+});
+
+test("a hobby mistake names the hobby and lists the choices", () => {
+  expect(() => hobbiesOf([{ caption: "yoga", drawing: "yogaa" }])).toThrow(
+    /hobbies > item 1 \(yoga\) > drawing is "yogaa"\. Use one of: .*\byoga\b/,
+  );
+  expect(() => hobbiesOf([{ drawing: "yoga" }])).toThrow("hobbies > item 1 > caption is missing");
 });
