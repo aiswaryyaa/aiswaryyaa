@@ -6,10 +6,11 @@ function switchTheme() {
   const root = document.documentElement;
   const theme = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = theme;
+  root.dataset.chosenTheme = theme;
   try {
     localStorage.setItem(themeKey, theme);
   } catch {
-    // Storage is blocked: the choice still lasts until the page is reloaded.
+    // Storage is blocked: chosenTheme keeps the choice until the page is reloaded.
   }
 }
 

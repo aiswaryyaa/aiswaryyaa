@@ -109,6 +109,12 @@ export function buildSite(raw: unknown): Site {
     throw contentError(["journey: the site needs at least one stop. Add one, or remove \"hidden\" from one."]);
   }
 
+  const shownLinks = visible(links);
+  const repeated = linkIds.filter((id) => shownLinks.filter((link) => link.id === id).length > 1);
+  if (repeated.length > 0) {
+    throw contentError(repeated.map((id) => `links: "${id}" is there more than once. Keep one, or hide the others.`));
+  }
+
   return {
     profile,
     roleLine: roleLine(profile, companies, currentStop.city),
@@ -122,7 +128,7 @@ export function buildSite(raw: unknown): Site {
         isNow: stop === currentStop,
       })),
     },
-    links: Object.fromEntries(visible(links).map(({ id, label, address }) => [id, { label, address }])),
+    links: Object.fromEntries(shownLinks.map(({ id, label, address }) => [id, { label, address }])),
   };
 }
 
