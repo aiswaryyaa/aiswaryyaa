@@ -29,6 +29,16 @@ const projectSchema = z.strictObject({
   hidden,
 });
 
+/** The links that pages ask for by id. */
+const linkIds = ["cv", "github"] as const;
+
+const linkSchema = z.strictObject({
+  id: z.enum(linkIds),
+  label: text,
+  address: z.string().trim().regex(/^(https:\/\/|mailto:)\S+$/),
+  hidden,
+});
+
 const siteSchema = z.strictObject({
   profile: z.strictObject({
     name: text,
@@ -42,9 +52,19 @@ const siteSchema = z.strictObject({
     z.strictObject({ company: text, projects: z.array(projectSchema).min(1), hidden }),
   ),
   journey: list(z.strictObject({ city: text, note: text, hidden })),
+  links: list(linkSchema),
 });
 
 type Content = z.infer<typeof siteSchema>;
+
+export type LinkId = (typeof linkIds)[number];
+
+export type Company = {
+  company: string;
+  /** Dates and roles, from the oldest project to the newest. */
+  summary: string;
+  projects: Content["work"][number]["projects"];
+};
 
 export type Stop = {
   number: number;
@@ -58,11 +78,15 @@ export type Site = {
   profile: Content["profile"];
   /** What she does now and where, for Home. */
   roleLine: string;
+  /** Newest first, as in the file. */
+  work: Company[];
   journey: {
     /** Where she is from and where she is now. */
     line: string;
     stops: Stop[];
   };
+  /** A link that was removed or hidden is not here. */
+  links: Partial<Record<LinkId, { label: string; address: string }>>;
 };
 
 /**
@@ -75,7 +99,7 @@ export function buildSite(raw: unknown): Site {
     throw contentError(result.error.issues.map((issue) => describeIssue(issue, raw)));
   }
 
-  const { profile, work, journey } = result.data;
+  const { profile, work, journey, links } = result.data;
   const companies = visible(work)
     .map((company) => ({ ...company, projects: visible(company.projects) }))
     .filter((company) => company.projects.length > 0);
@@ -88,6 +112,7 @@ export function buildSite(raw: unknown): Site {
   return {
     profile,
     roleLine: roleLine(profile, companies, currentStop.city),
+    work: companies.map(({ company, projects }) => ({ company, projects, summary: summary(projects) })),
     journey: {
       line: `${profile.origins}, now in ${currentStop.city}`.toLowerCase(),
       stops: stops.map((stop, index) => ({
@@ -97,6 +122,7 @@ export function buildSite(raw: unknown): Site {
         isNow: stop === currentStop,
       })),
     },
+    links: Object.fromEntries(visible(links).map(({ id, label, address }) => [id, { label, address }])),
   };
 }
 
@@ -112,6 +138,14 @@ function roleLine(profile: Content["profile"], companies: Content["work"], city:
     }
   }
   return `${profile.jobTitle}, ${profile.betweenJobs}, ${city}`.toLowerCase();
+}
+
+/** Projects are newest first, so the last one is where she started. */
+function summary(projects: Company["projects"]): string {
+  const newest = projects[0];
+  const oldest = projects[projects.length - 1];
+  const roles = oldest.role === newest.role ? newest.role : `${oldest.role} to ${newest.role}`;
+  return `${oldest.from} to ${newest.to}, ${roles.toLowerCase()}`;
 }
 
 function contentError(problems: string[]): Error {
@@ -133,6 +167,8 @@ function describeIssue(issue: z.core.$ZodIssue, raw: unknown): string {
     const now = field === "to" ? ', or "now"' : "";
     return `${place} is "${value}". Write it like "Jul 2026"${now}.`;
   }
+  if (field === "address") return `${place} is "${value}". Start it with "https://" or "mailto:".`;
+  if (field === "id") return `${place} is "${value}". Use one of: ${linkIds.join(", ")}.`;
   if (Array.isArray(value)) return `${place} is empty. Add at least one item.`;
   return `${place} is not in the expected form (${issue.message}).`;
 }
@@ -145,7 +181,7 @@ function locate(path: PropertyKey[], raw: unknown): { place: string; value: unkn
     value = (value as Record<PropertyKey, unknown> | null | undefined)?.[key];
     if (typeof key === "number") {
       const item = value as Record<string, unknown> | null;
-      const name = item?.company ?? item?.title ?? item?.city;
+      const name = item?.company ?? item?.title ?? item?.city ?? item?.id;
       words.push(name ? `item ${key + 1} (${name})` : `item ${key + 1}`);
     } else {
       words.push(String(key));

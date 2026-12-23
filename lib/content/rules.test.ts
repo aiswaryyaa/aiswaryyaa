@@ -80,3 +80,38 @@ test("the same city can be two stops", () => {
   const stops = stopsOf([stop("Pune"), stop("Oslo"), stop("Pune")]);
   expect(stops.map(({ number, city, isNow }) => [number, city, isNow])).toEqual([[1, "Pune", false], [2, "Oslo", false], [3, "Pune", true]]);
 });
+
+const workOf = (work: unknown) => buildSite(content({ work })).work;
+
+test("company dates and role range run from its oldest project to its newest", () => {
+  const projects = [
+    project({ role: "Lead", from: "Mar 2025", to: "now" }),
+    project({ role: "Consultant", from: "Jan 2024", to: "Mar 2025" }),
+    project({ role: "Intern", from: "Feb 2022", to: "Jan 2024" }),
+  ];
+  expect(workOf([{ company: "Acme", projects }])[0].summary).toBe("Feb 2022 to now, intern to lead");
+  // Without the oldest and newest, both are worked out again.
+  const hidden = [{ ...projects[0], hidden: true }, projects[1], { ...projects[2], hidden: true }];
+  expect(workOf([{ company: "Acme", projects: hidden }])[0].summary).toBe("Jan 2024 to Mar 2025, consultant");
+});
+
+test("a company with nothing to show is left out", () => {
+  const work = [{ company: "Acme", projects: [project({ hidden: true })] }, { company: "Newco", projects: [project()] }];
+  expect(workOf(work).map(({ company }) => company)).toEqual(["Newco"]);
+  expect(workOf(null)).toEqual([]);
+});
+
+test("links are found by id, and hidden ones are gone", () => {
+  const cv = { id: "cv", label: "see my cv", address: "https://example.com/cv" };
+  expect(buildSite(content({ links: [cv] })).links).toEqual({ cv: { label: cv.label, address: cv.address } });
+  expect(buildSite(content({ links: [{ ...cv, hidden: true }] })).links).toEqual({});
+  expect(buildSite(content({ links: null })).links).toEqual({});
+});
+
+test("a link mistake names the link and says how to fix it", () => {
+  const link = (changes: object) => content({ links: [{ id: "cv", label: "see my cv", address: "https://example.com", ...changes }] });
+  expect(() => buildSite(link({ address: "example.com/cv" }))).toThrow(
+    'links > item 1 (cv) > address is "example.com/cv". Start it with "https://" or "mailto:".',
+  );
+  expect(() => buildSite(link({ id: "resume" }))).toThrow('id is "resume". Use one of: cv, github.');
+});

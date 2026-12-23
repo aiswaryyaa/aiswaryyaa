@@ -358,6 +358,23 @@ main {
 .pick-boarding-pass { transform: rotate(4deg); }
 .pick-paper-plane { transform: rotate(-2deg); }
 
+.content-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: underline var(--accent) 2px;
+  text-underline-offset: 6px;
+}
+
+/* ------------------------------------------------------------------- Card */
+.card {
+  padding: 24px clamp(18px, 4vw, 28px);
+  border: 2px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 10%);
+}
+
 /* ---------------------------------------------------------------- Journey */
 .route {
   max-width: 480px;
@@ -430,6 +447,64 @@ main {
 
 .stop-next .stop-marker {
   border-style: dashed;
+}
+
+/* ------------------------------------------------------------------- Work */
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  margin: -24px auto 40px;
+}
+
+.work-links:empty {
+  display: none;
+}
+
+.company {
+  max-width: 860px;
+  margin: 0 auto 64px;
+}
+
+.company h2 {
+  font-size: 2.8em;
+}
+
+.company-summary {
+  margin: 2px 0 20px;
+  color: var(--soft);
+  font-family: var(--font-typewriter);
+}
+
+.projects {
+  display: grid;
+  gap: 28px;
+}
+
+.project h3 {
+  margin: 4px 0;
+  font-size: 1.4em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.project ul {
+  max-width: 65ch;
+  margin: 12px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.project-dates {
+  color: var(--accent);
+  font-family: var(--font-typewriter);
+  font-weight: 700;
+}
+
+.project-tools {
+  color: var(--soft);
+  font-family: var(--font-typewriter);
 }
 
 /* ---------------------------------------------------------- Small screens */

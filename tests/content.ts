@@ -25,6 +25,10 @@ export const content = (changes = {}) => ({
     { city: "Pune", note: "First." },
     { city: "Oslo", note: "Second." },
   ],
+  links: [
+    { id: "cv", label: "see my cv", address: "https://example.com/cv" },
+    { id: "github", label: "my code", address: "https://example.com/code" },
+  ],
   ...changes,
 });
 
